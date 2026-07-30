@@ -80,6 +80,7 @@ Solo tras verificar esto se deja la rutina desatendida con su cadencia normal.
 - Publicación automática directa a Facebook/Instagram vía API de Meta (Graph API, `pages_manage_posts`, `instagram_content_publish`) — requiere cuenta de negocio, tokens de larga duración y posible revisión de Meta. Proyecto aparte, futuro.
 - Generación de la imagen/diseño real (Canva u otra herramienta) — de momento solo se genera el brief y el prompt para IA generativa, no la imagen en sí.
 - Reparto de cadencia distinto por red (Facebook vs Instagram) — de momento un mismo post se adapta a "ambas" o se elige una red por post, sin lógica de reparto diferenciado.
+- **Análisis de competencia** (skill `.claude/skills/competitive-ads-extractor`): evaluado y descartado para la rutina automática — requiere navegar el Ad Library de Meta (SPA pesada en JS), algo que necesita un navegador real (Chrome) que la rutina en la nube no tiene (solo Bash/WebSearch/WebFetch); un `WebFetch` normal no ejecuta JS y probablemente solo traería la carcasa vacía de la página. Queda como posible tarea manual periódica (sesión interactiva con navegador, resumen guardado en el repo) fuera de este generador, no como parte de la rutina programada.
 
 ## Próximos pasos (implementación)
 
