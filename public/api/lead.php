@@ -98,5 +98,30 @@ if (!$lead_id) {
     exit;
 }
 
+// Avisos best-effort: si fallan, el lead ya está en Odoo y el formulario responde OK igual.
+$odoo_link = rtrim($config['public_url'] ?? 'https://erp.soulmarket.es', '/') . '/web#model=crm.lead&id=' . $lead_id . '&view_type=form';
+
+if (!empty($config['notify_email'])) {
+    mail(
+        $config['notify_email'],
+        'Nuevo lead — ' . $name,
+        "Nuevo lead recibido en soulmarket.es.\n\n" . $odoo_link,
+        'From: hola@soulmarket.es'
+    );
+}
+
+if (!empty($config['discord_webhook_url'])) {
+    $ch = curl_init($config['discord_webhook_url']);
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => json_encode(['content' => "🎯 Nuevo lead: **$name** — $odoo_link"]),
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => 5,
+    ]);
+    curl_exec($ch);
+    curl_close($ch);
+}
+
 http_response_code(200);
 echo json_encode(['ok' => true]);
