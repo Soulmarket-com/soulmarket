@@ -87,6 +87,8 @@ $lead_id = odoo_rpc(
         'phone'        => $phone,
         'description'  => $description,
         'company_id'   => $config['company_id'],
+        'team_id'      => 1,
+        'user_id'      => false,
     ]]]
 );
 
