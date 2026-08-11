@@ -190,6 +190,7 @@ const r = routes[lang];
             phone: data.get('phone'),
             message: data.get('message'),
             newsletter: data.get('newsletter') === 'on',
+            privacy: data.get('privacy') === 'on',
             lang: form.dataset.lang,
             source: location.pathname,
           }),

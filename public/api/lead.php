@@ -26,6 +26,7 @@ $phone      = trim((string)($body['phone']      ?? ''));
 $message    = trim((string)($body['message']    ?? ''));
 $source     = trim((string)($body['source']     ?? ''));
 $newsletter = (bool)($body['newsletter'] ?? false);
+$privacy    = (bool)($body['privacy'] ?? false);
 $lang       = in_array($body['lang'] ?? '', ['es', 'en']) ? $body['lang'] : 'es';
 
 $phone_digits = preg_replace('/[\s\-\.\(\)]/', '', $phone);
@@ -34,6 +35,12 @@ $phone_valid  = (bool) preg_match('/^\+?\d{7,15}$/', $phone_digits);
 if (!$name || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$phone_valid || !$message) {
     http_response_code(422);
     echo json_encode(['error' => 'missing_fields']);
+    exit;
+}
+
+if (!$privacy) {
+    http_response_code(422);
+    echo json_encode(['error' => 'privacy_not_accepted']);
     exit;
 }
 
@@ -75,8 +82,10 @@ if (!$uid) {
 $lead_name = 'Web soulmarket.es — ' . $name;
 if ($source) $lead_name .= ' [' . $source . ']';
 
+$privacy_url = $lang === 'en' ? 'https://soulmarket.es/en/privacy' : 'https://soulmarket.es/privacidad';
 $description = $message;
 if ($newsletter) $description .= "\n\n[Newsletter: sí]";
+$description .= "\n\n---\nAceptó la política de privacidad ($privacy_url) el " . gmdate('c') . '.';
 
 $lead_id = odoo_rpc(
     $config['url'], 'object', 'execute_kw',
