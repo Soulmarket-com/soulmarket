@@ -18,8 +18,11 @@ node_modules/
 **/odoo.config.php
 private/
 
-# Claude Code (no va al repo)
-.claude/
+# Claude Code (no va al repo, salvo skills de proyecto explícitas)
+.claude/*
+!.claude/skills
+.claude/skills/*
+!.claude/skills/brand-guide.md
 
 # Editor
 .vscode/settings.json
