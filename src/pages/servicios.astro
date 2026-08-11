@@ -10,6 +10,20 @@ const t = useTranslations(lang);
 
 const services: ServiceDetailItem[] = [
   {
+    id: 'uxui',
+    art: 'uxui',
+    title: t('service.ia.title'),
+    desc: t('service.ia.desc'),
+    bullets: [
+      'Integraciones de IA para automatizar tareas repetitivas',
+      'Automatización de contenidos para RRSS y blogs',
+      'Integraciones con ERP y CRM para optimizar la gestión de clientes',
+      'Formularios inteligentes y chatbots para mejorar la experiencia del usuario',
+      'Conexión de campañas de marketing con IA para optimizar resultados',
+    ],
+    price: 'Presupuesto a medida',
+  },
+    {
     id: 'web',
     art: 'web',
     title: t('service.web.title'),
@@ -17,28 +31,29 @@ const services: ServiceDetailItem[] = [
     bullets: [
       'Diseño a medida, no plantillas',
       'Optimizado para Core Web Vitals',
-      'SEO técnico incluido',
-      'Responsive y accesible',
+      'SEO y GEO técnico incluido',
+      'Mantenimiento, actualizaciones y seguridad',
       'Panel de gestión de contenido',
-      'Gestión y administración de servidores',
+      'UX/UI optimizado para conversión',
       'Administración de bases de datos',
-      'Dominio y hosting a cargo del cliente',
+      'Dominios, hosting, servidores y correos',
     ],
     price: 'Desde 800 €',
   },
   {
-    id: 'uxui',
-    art: 'uxui',
-    title: t('service.uxui.title'),
-    desc: t('service.uxui.desc'),
+    id: 'marketing',
+    art: 'marketing',
+    title: t('service.marketing.title'),
+    desc: t('service.marketing.desc'),
     bullets: [
-      'Research y arquitectura de la información',
-      'Wireframes y prototipos navegables',
-      'Diseño de interfaz y sistema de componentes',
-      'Tests de usabilidad',
-      'Entrega lista para desarrollo',
+      'Auditoría SEO y plan de acción',
+      'Estrategia de contenidos',
+      'Gestión de redes sociales',
+      'Campañas Google Ads / Meta Ads',
+      'Analítica web (Google Analytics 4)',
+      'Informe mensual de resultados',
     ],
-    price: 'Presupuesto a medida',
+    price: 'Desde 350 €/mes',
   },
   {
     id: 'design',
@@ -57,8 +72,8 @@ const services: ServiceDetailItem[] = [
   {
     id: 'media',
     art: 'media',
-    title: t('service.media.title'),
-    desc: t('service.media.desc'),
+    title: t('service.rrss.title'),
+    desc: t('service.rrss.desc'),
     bullets: [
       'Fotografía de producto o corporativa',
       'Video para redes sociales o web',
@@ -68,21 +83,7 @@ const services: ServiceDetailItem[] = [
     ],
     price: 'Desde 200 €',
   },
-  {
-    id: 'marketing',
-    art: 'marketing',
-    title: t('service.marketing.title'),
-    desc: t('service.marketing.desc'),
-    bullets: [
-      'Auditoría SEO y plan de acción',
-      'Estrategia de contenidos',
-      'Gestión de redes sociales',
-      'Campañas Google Ads / Meta Ads',
-      'Analítica web (Google Analytics 4)',
-      'Informe mensual de resultados',
-    ],
-    price: 'Desde 350 €/mes',
-  },
+  
 ];
 ---
 

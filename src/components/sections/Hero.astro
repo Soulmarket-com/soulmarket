@@ -10,9 +10,9 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const r = routes[lang];
 
-// Palabra rotativa del titular (solo ES por ahora, ver docs/superpowers/specs/2026-08-11-hero-headline-word-rotation-design.md)
-const rotateWords = lang === 'es' ? t('hero.giant.rotate').split('|') : null;
-const rotateDefault = 'Diseño';
+// Palabra rotativa del titular (ES y EN)
+const rotateWords = t('hero.giant.rotate').split('|');
+const rotateDefault = rotateWords[0];
 ---
 
 <section class="hero-columns relative overflow-hidden bg-paper min-h-svh flex flex-col">
@@ -32,7 +32,7 @@ const rotateDefault = 'Diseño';
 
   <div class="container-lg relative flex-1 flex flex-col pt-24 md:pt-28 pb-16 w-full">
     <!-- Mini-lista de servicios, arriba a la derecha -->
-    <div class="reveal fadeIn hidden md:block self-end text-right max-w-xs" style="--reveal-delay:0.5s">
+    <div class="reveal fadeIn hidden md:block self-end text-right max-w-xs mb-2 md:mb-4 lg:mb-8" style="--reveal-delay:0.5s">
       <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink">{t('hero.services.label')}</p>
       <p class="text-[11px] uppercase tracking-[0.14em] leading-relaxed text-muted mt-1">{t('hero.services.list')}</p>
     </div>
@@ -89,8 +89,8 @@ const rotateDefault = 'Diseño';
     </div>
 
     <!-- Subtítulo + CTAs -->
-    <div class="mt-auto pt-12 md:pt-16 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-      <p class="reveal fadeInUp section-descr max-w-md" style="--reveal-delay:0.3s">
+    <div class="mt-auto pt-12 md:pt-16 flex flex-col md:flex-row md:items-end md:justify-between gap-1">
+      <p class="reveal fadeInUp section-descr max-w-4xl" style="--reveal-delay:0.3s" set:html={t('hero.subtitle')}>
         {t('hero.subtitle')}
       </p>
       <div class="reveal fadeInUp flex flex-wrap items-center gap-x-6 gap-y-4 md:pb-1" style="--reveal-delay:0.4s">

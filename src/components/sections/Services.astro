@@ -13,11 +13,11 @@ const r = routes[lang];
 // Cada servicio lleva una composición geométrica plana (ServiceArt) sobre un
 // bloque de color de la paleta; las formas siguen al cursor.
 const services = [
+  { id: 'ia', art: 'uxui', bg: 'var(--color-secondary-1)', title: t('service.ia.title'), desc: t('service.ia.desc') },
   { id: 'web', art: 'web', bg: 'var(--color-dark-1)', title: t('service.web.title'), desc: t('service.web.desc') },
-  { id: 'uxui', art: 'uxui', bg: 'var(--color-secondary-1)', title: t('service.uxui.title'), desc: t('service.uxui.desc') },
-  { id: 'design', art: 'design', bg: 'var(--color-accent)', title: t('service.design.title'), desc: t('service.design.desc') },
-  { id: 'media', art: 'media', bg: 'var(--color-gray-light-3)', title: t('service.media.title'), desc: t('service.media.desc') },
   { id: 'marketing', art: 'marketing', bg: 'var(--color-primary-1)', title: t('service.marketing.title'), desc: t('service.marketing.desc') },
+  { id: 'design', art: 'design', bg: 'var(--color-accent)', title: t('service.design.title'), desc: t('service.design.desc') },
+  { id: 'rrss', art: 'media', bg: 'var(--color-gray-light-3)', title: t('service.rrss.title'), desc: t('service.rrss.desc') },
 ] as const;
 ---
 

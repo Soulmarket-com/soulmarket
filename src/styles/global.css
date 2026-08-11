@@ -508,7 +508,7 @@
     font-family: var(--font-family-display);
     font-optical-sizing: auto;
     font-weight: 850;
-    font-size: clamp(3.25rem, 13vw, 12.5rem);
+    font-size: clamp(3.25rem, 13vw, 11.5rem);
     line-height: 0.92;
     letter-spacing: -0.025em;
     word-spacing: 0.18em;
@@ -844,6 +844,15 @@
   /* AA: la utilidad text-accent se oscurece para texto (los gráficos y palabras
      gigantes usan var(--color-accent) directamente y conservan el coral vivo) */
   .text-accent { color: var(--color-accent-dark); }
+
+  /* Destacado inline para párrafos: coral + Fraunces italic + ligeramente más grueso */
+  .text-em {
+    font-family: var(--font-family-display);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--color-accent-dark);
+    letter-spacing: -0.01em;
+  }
 
   .prose-content h2 { font-family: var(--font-family-display); font-size: 1.7rem; font-weight: 600; color: var(--color-ink); margin-top: 2.25rem; margin-bottom: 0.75rem; }
   .prose-content h3 { font-family: var(--font-family-display); font-size: 1.3rem; font-weight: 600; color: var(--color-ink); margin-top: 1.75rem; margin-bottom: 0.5rem; }
