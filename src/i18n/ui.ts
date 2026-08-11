@@ -33,7 +33,8 @@ export const ui = {
     'hero.scroll': 'Desliza',
     'hero.stamp': 'diseño web · foto · vídeo · marketing · ',
     'hero.giant.1': 'Diseño',
-    'hero.giant.italic': 'web',
+    'hero.giant.rotate': 'Integraciones|Diseño|Marketing|Desarrollo|Marca|Producción',
+    'hero.giant.italic': 'digital',
     'hero.giant.2': 'con alma',
     'hero.services.label': 'Qué hacemos',
     'hero.services.list':

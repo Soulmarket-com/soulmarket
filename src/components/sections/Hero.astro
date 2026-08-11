@@ -9,6 +9,10 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const r = routes[lang];
+
+// Palabra rotativa del titular (solo ES por ahora, ver docs/superpowers/specs/2026-08-11-hero-headline-word-rotation-design.md)
+const rotateWords = lang === 'es' ? t('hero.giant.rotate').split('|') : null;
+const rotateDefault = 'Diseño';
 ---
 
 <section class="hero-columns relative overflow-hidden bg-paper min-h-svh flex flex-col">
@@ -36,7 +40,19 @@ const r = routes[lang];
     <!-- Titular gigante -->
     <h1 class="hero-giant relative text-ink mt-10 md:mt-2 mb-0">
       <span class="reveal fadeInUp block" style="--reveal-delay:0.05s">
-        {t('hero.giant.1')}<em class="hero-giant-em">{t('hero.giant.italic')}</em>
+        {rotateWords ? (
+          <span class="hero-rotator">
+            <span class="sr-only">{rotateWords.join(', ')}</span>
+            {rotateWords.map((word, i) => (
+              <span
+                class="hero-rotator-word"
+                aria-hidden="true"
+                data-default={word === rotateDefault ? '' : undefined}
+                style={`animation-delay:${i * 2}s`}
+              >{word}</span>
+            ))}
+          </span>
+        ) : t('hero.giant.1')}<em class="hero-giant-em">{t('hero.giant.italic')}</em>
       </span>
       <span class="reveal fadeInUp block hero-giant-line2" style="--reveal-delay:0.18s">
         {t('hero.giant.2')}
@@ -78,3 +94,40 @@ const r = routes[lang];
     </svg>
   </a>
 </section>
+
+<style>
+  .hero-rotator {
+    display: inline-grid;
+    /* "Integraciones" es la palabra más larga del ciclo: se reduce un poco
+       la escala para que quepa sin desbordar en viewports normales. */
+    font-size: 0.78em;
+    vertical-align: top;
+  }
+
+  .hero-rotator-word {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(0.08em);
+    animation: hero-rotate 12s ease-in-out infinite;
+    animation-fill-mode: backwards;
+  }
+
+  @keyframes hero-rotate {
+    0% { opacity: 0; transform: translateY(0.08em); }
+    4% { opacity: 1; transform: translateY(0); }
+    13% { opacity: 1; transform: translateY(0); }
+    17% { opacity: 0; transform: translateY(-0.08em); }
+    100% { opacity: 0; transform: translateY(-0.08em); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-rotator-word {
+      animation: none;
+      opacity: 0;
+      transform: none;
+    }
+    .hero-rotator-word[data-default] {
+      opacity: 1;
+    }
+  }
+</style>
