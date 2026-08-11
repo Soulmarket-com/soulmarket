@@ -13,6 +13,9 @@ const r = routes[lang];
 // Palabra rotativa del titular (solo ES por ahora, ver docs/superpowers/specs/2026-08-11-hero-headline-word-rotation-design.md)
 const rotateWords = lang === 'es' ? t('hero.giant.rotate').split('|') : null;
 const rotateDefault = 'Diseño';
+// Segunda rotación (digital ↔ web), en sentido contrario a la primera
+const rotateWords2 = lang === 'es' ? t('hero.giant.rotate2').split('|') : null;
+const rotateDefault2 = 'digital';
 ---
 
 <section class="hero-columns relative overflow-hidden bg-paper min-h-svh flex flex-col">
@@ -39,21 +42,40 @@ const rotateDefault = 'Diseño';
 
     <!-- Titular gigante -->
     <h1 class="hero-giant relative text-ink mt-10 md:mt-2 mb-0">
-      <span class="reveal fadeInUp block" style="--reveal-delay:0.05s">
-        {rotateWords ? (
-          <span class="hero-rotator">
-            <span class="sr-only">{rotateWords.join(', ')}</span>
-            {rotateWords.map((word, i) => (
-              <span
-                class="hero-rotator-word"
-                aria-hidden="true"
-                data-default={word === rotateDefault ? '' : undefined}
-                style={`animation-delay:${i * 2}s`}
-              >{word}</span>
-            ))}
+      {rotateWords && rotateWords2 ? (
+        <>
+          <span class="reveal fadeInUp block" style="--reveal-delay:0.05s">
+            <span class="hero-rotator">
+              <span class="sr-only">{rotateWords.join(', ')}</span>
+              {rotateWords.map((word, i) => (
+                <span
+                  class="hero-rotator-word"
+                  aria-hidden="true"
+                  data-default={word === rotateDefault ? '' : undefined}
+                  style={`animation-delay:${i * 2.5}s`}
+                >{word}</span>
+              ))}
+            </span>
           </span>
-        ) : t('hero.giant.1')}<em class="hero-giant-em">{t('hero.giant.italic')}</em>
-      </span>
+          <span class="reveal fadeInUp block text-right" style="--reveal-delay:0.12s">
+            <em class="hero-giant-em hero-rotator-reverse">
+              <span class="sr-only">{rotateWords2.join(', ')}</span>
+              {rotateWords2.map((word, i) => (
+                <span
+                  class="hero-rotator-word-reverse"
+                  aria-hidden="true"
+                  data-default={word === rotateDefault2 ? '' : undefined}
+                  style={`animation-delay:${i * 2.5}s`}
+                >{word}</span>
+              ))}
+            </em>
+          </span>
+        </>
+      ) : (
+        <span class="reveal fadeInUp block" style="--reveal-delay:0.05s">
+          {t('hero.giant.1')}<em class="hero-giant-em">{t('hero.giant.italic')}</em>
+        </span>
+      )}
       <span class="reveal fadeInUp block hero-giant-line2" style="--reveal-delay:0.18s">
         {t('hero.giant.2')}
       </span>
@@ -98,7 +120,7 @@ const rotateDefault = 'Diseño';
 <style>
   .hero-rotator {
     display: inline-grid;
-    /* "Integraciones" es la palabra más larga del ciclo: se reduce un poco
+    /* "Integración" es la palabra más larga del ciclo: se reduce un poco
        la escala para que quepa sin desbordar en viewports normales. */
     font-size: 0.78em;
     vertical-align: top;
@@ -108,7 +130,7 @@ const rotateDefault = 'Diseño';
     grid-area: 1 / 1;
     opacity: 0;
     transform: translateY(0.08em);
-    animation: hero-rotate 12s ease-in-out infinite;
+    animation: hero-rotate 15s ease-in-out infinite;
     animation-fill-mode: backwards;
   }
 
@@ -120,13 +142,37 @@ const rotateDefault = 'Diseño';
     100% { opacity: 0; transform: translateY(-0.08em); }
   }
 
+  /* digital ↔ web: mismo mecanismo de apilado en grid, animación espejo
+     (entra por arriba y sale por abajo, al contrario que hero-rotate) */
+  .hero-rotator-reverse {
+    display: inline-grid;
+  }
+
+  .hero-rotator-word-reverse {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(-0.08em);
+    animation: hero-rotate-reverse 5s ease-in-out infinite;
+    animation-fill-mode: backwards;
+  }
+
+  @keyframes hero-rotate-reverse {
+    0% { opacity: 0; transform: translateY(-0.08em); }
+    12% { opacity: 1; transform: translateY(0); }
+    39% { opacity: 1; transform: translateY(0); }
+    51% { opacity: 0; transform: translateY(0.08em); }
+    100% { opacity: 0; transform: translateY(0.08em); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .hero-rotator-word {
+    .hero-rotator-word,
+    .hero-rotator-word-reverse {
       animation: none;
       opacity: 0;
       transform: none;
     }
-    .hero-rotator-word[data-default] {
+    .hero-rotator-word[data-default],
+    .hero-rotator-word-reverse[data-default] {
       opacity: 1;
     }
   }
