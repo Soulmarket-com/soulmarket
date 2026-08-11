@@ -34,7 +34,6 @@ export const ui = {
     'hero.stamp': 'diseño web · foto · vídeo · marketing · ',
     'hero.giant.1': 'Diseño',
     'hero.giant.rotate': 'Integración|Diseño|Marketing|Desarrollo|Marca|Producción',
-    'hero.giant.rotate2': 'digital|web',
     'hero.giant.italic': 'digital',
     'hero.giant.2': 'con alma',
     'hero.services.label': 'Qué hacemos',
