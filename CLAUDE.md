@@ -24,7 +24,8 @@ Web profesional de agencia de tres personas: José Miguel Díaz (desarrollo/téc
   - `soulmarket-article` (blog): title, slug, excerpt, content, coverImage, author, category, seoTitle, seoDescription
   - `soulmarket-project` (portfolio): title, slug, client, category, summary, description, coverImage, gallery, externalUrl, featured, order
   - Categorías (enum): `diseno-web`, `diseno-grafico`, `video-fotografia`, `marketing-digital` (+ `general` solo en articles)
-  - Sin i18n todavía (solo ES) — pendiente si se necesita el blog también en `/en/`
+  - Sin i18n todavía (solo ES) — `/en/blog` y `/en/portfolio` muestran hoy el mismo contenido en español bajo el chrome en inglés. Diseño ya aprobado para arreglarlo (Strapi i18n nativo, traducción manual de Marcela, ocultar lo no traducido) en `docs/superpowers/specs/2026-08-11-strapi-i18n-blog-portfolio-design.md` — **pendiente de implementar**.
+  - **Tarea pendiente relacionada:** esconder el selector de idioma ES/EN (`Header.astro`, `Footer.astro`) al menos en las páginas de blog/portfolio mientras el punto anterior siga sin implementarse, para no confundir a quien navegue en inglés — decidido pero todavía sin aplicar.
 - Auth: token de solo lectura (`soulmarket-build`) para consumir la API en build time (GitHub Actions corre en runner de GitHub, no en el VPS, así que la API tiene que ser accesible por HTTPS — no vale con `127.0.0.1`). Guardado como secret del repo `STRAPI_API_TOKEN` (`gh secret set`) y en `.env` local (gitignored) para `pnpm dev`/`pnpm build` en local.
 - Contenido de prueba ya cargado (12 proyectos + 1 artículo, en español, migrado desde el MDX antiguo) para poder probar la integración antes de escribir contenido real.
 - **Integración Astro↔Strapi conectada (2026-07-15):**
