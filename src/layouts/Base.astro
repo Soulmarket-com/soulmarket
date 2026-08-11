@@ -13,11 +13,11 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, image = '/og-default.png', lang, type = 'website', noindex = false } = Astro.props;
+const { title, description, image = '/og/soulmarket.webp', lang, type = 'website', noindex = false } = Astro.props;
 
 const resolvedLang = lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(resolvedLang);
-const siteUrl = 'https://soulmarket.com';
+const siteUrl = 'https://soulmarket.es';
 
 // Canonical y hreflang apuntan SIEMPRE a producción: si el build lleva base
 // (preview de GitHub Pages) se retira del pathname y se añade noindex.
@@ -43,7 +43,7 @@ const schema = JSON.stringify({
   '@type': 'ProfessionalService',
   name: 'Soulmarket',
   url: siteUrl,
-  email: 'hola@soulmarket.com',
+  email: 'hola@soulmarket.es',
   description: resolvedLang === 'es'
     ? 'Diseño web, fotografía, video y marketing digital para marcas que quieren destacar.'
     : 'Web design, photography, video and digital marketing for brands that want to stand out.',

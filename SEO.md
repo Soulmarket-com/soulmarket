@@ -1,4 +1,4 @@
-# SEO técnico — soulmarket.com
+# SEO técnico — soulmarket.es
 
 Registro vivo de las acciones de SEO técnico del proyecto. Cada entrada lleva
 fecha; al hacer cambios de SEO, documentarlos aquí.
@@ -15,8 +15,10 @@ fecha; al hacer cambios de SEO, documentarlos aquí.
 | Sitemap XML automático con alternates de idioma (es-ES / en-US) | ✅ | `@astrojs/sitemap` en `astro.config.mjs` (filtra `/styleguide`) |
 | `noindex` en 404 y styleguide | ✅ | prop `noindex` de `Base.astro` |
 | `noindex, nofollow` automático en la **preview de GitHub Pages** (evita contenido duplicado frente a producción) | ✅ 2026-07-07 | `Base.astro` — se activa cuando el build lleva `ASTRO_BASE` |
-| Canonical siempre apuntando a producción (`https://soulmarket.com`), retirando la base de la preview | ✅ 2026-07-07 | `Base.astro` |
+| Canonical siempre apuntando a producción (`https://soulmarket.es`), retirando la base de la preview | ✅ 2026-07-07 | `Base.astro` |
 | Alta en Google Search Console + envío de sitemap | ⬜ pendiente (necesita el dominio en producción) | — |
+| **Fix (2026-08-11):** `siteUrl` en `Base.astro` apuntaba a `soulmarket.com` (dominio de aparcamiento sin relación con el proyecto, redirige a `/lander`) en vez de `soulmarket.es` (el dominio real, con toda la infraestructura — deploy, DNS, correo). Esto rompía el canonical, `og:url`, la URL absoluta de `og:image`/`twitter:image`, y `url`/`email` del JSON-LD `ProfessionalService`. Corregido a `https://soulmarket.es`. Mismo bug arrastrado en los `mailto:hola@soulmarket.com` de `Header.astro`, `Footer.astro` y las dos páginas de privacidad — corregidos a `hola@soulmarket.es` (que es el que ya funcionaba en el formulario de contacto y en HestiaCP). No detectado antes porque la alta en Search Console seguía pendiente. | ✅ 2026-08-11 | `Base.astro`, `Header.astro`, `Footer.astro`, `privacidad.astro`, `en/privacy.astro` |
+| Imagen OG por defecto sustituida: `public/og-default.png` (genérico) → `public/og/soulmarket.webp` (1200×630, logo + marca). Se subieron también `@2x`/`@3x` (2400×1260, 3600×1890) pero no se usan — `og:image`/`twitter:image` no soportan `srcset`, los crawlers piden una única URL, así que sirve el 1x (tamaño recomendado por la spec de Open Graph). Quedan en `public/og/` sin referenciar por si hacen falta para otro uso. | ✅ 2026-08-11 | `Base.astro`, `public/og/` |
 
 ### Internacionalización (ES/EN)
 
