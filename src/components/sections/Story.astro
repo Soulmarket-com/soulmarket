@@ -16,9 +16,9 @@ const r = routes[lang];
       {t('story.eyebrow')}
     </p>
 
-    <p class="reveal fadeInUp story-big text-ink" style="--reveal-delay:0.1s">
-      {`${t('story.big.1')} ${t('story.big.2')} `}<em class="story-big-em">{t('story.big.3')}</em>
-    </p>
+    <h2 class="reveal fadeInUp block text-ink" style="--reveal-delay:0.1s" set:html={t('story.big.1') + ' ' + t('story.big.2') + ' <em class="story-big-em">' + t('story.big.3') + '</em>'}>
+      `${t('story.big.1')}${t('story.big.2')} {t('story.big.3')}`
+    </h2>
 
     <a href={r.about} class="reveal fadeInUp btn-animate-y inline-block mt-10 text-sm font-semibold text-ink underline underline-offset-4" style="--reveal-delay:0.25s">
       <span class="btn-animate-y-1">{t('story.cta')} →</span>

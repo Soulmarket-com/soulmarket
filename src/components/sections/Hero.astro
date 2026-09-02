@@ -42,7 +42,7 @@ const rotateDefault = rotateWords[0];
       {rotateWords ? (
         <>
           <span class="reveal fadeInUp block" style="--reveal-delay:0.05s">
-            <span class="hero-rotator">
+            <span class="hero-rotator" style={`--rotate-duration:${rotateWords.length * 2.5}s`}>
               <span class="sr-only">{rotateWords.join(', ')}</span>
               {rotateWords.map((word, i) => (
                 <span
@@ -128,7 +128,7 @@ const rotateDefault = rotateWords[0];
     grid-area: 1 / 1;
     opacity: 0;
     transform: translateY(0.08em);
-    animation: hero-rotate 15s ease-in-out infinite;
+    animation: hero-rotate var(--rotate-duration, 15s) ease-in-out infinite;
     animation-fill-mode: backwards;
   }
 
