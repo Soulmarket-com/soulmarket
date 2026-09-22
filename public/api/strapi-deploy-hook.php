@@ -19,6 +19,31 @@ if (!hash_equals($config['webhook_secret'], $secret)) {
     exit;
 }
 
+// Debounce: una publicación en lote en Strapi (varias entradas seleccionadas y
+// publicadas a la vez) emite un evento entry.publish por entrada, y cada uno
+// llegaba aquí y disparaba su propio workflow_dispatch — 182 disparos en 2
+// minutos el 7 de septiembre de 2026 al publicar un lote de borradores. Con
+// un lock de unos segundos, solo el primer evento de la ráfaga dispara el
+// deploy; el resto se descarta sin llamar a la API de GitHub.
+$debounceSeconds = 30;
+$lockFile = $private . '/deploy-hook.lock';
+$lock = fopen($lockFile, 'c+');
+flock($lock, LOCK_EX);
+$lastDispatch = (int) fread($lock, 32);
+$now = time();
+if ($now - $lastDispatch < $debounceSeconds) {
+    flock($lock, LOCK_UN);
+    fclose($lock);
+    http_response_code(200);
+    echo json_encode(['ok' => true, 'debounced' => true]);
+    exit;
+}
+ftruncate($lock, 0);
+rewind($lock);
+fwrite($lock, (string) $now);
+flock($lock, LOCK_UN);
+fclose($lock);
+
 $ch = curl_init('https://api.github.com/repos/Soulmarket-com/soulmarket/actions/workflows/deploy.yml/dispatches');
 curl_setopt_array($ch, [
     CURLOPT_POST           => true,
