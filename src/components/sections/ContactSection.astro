@@ -3,21 +3,28 @@ import { useTranslations, routes } from '../../i18n/utils';
 
 interface Props {
   lang: 'es' | 'en';
+  // Embebida en otra página (landing): h2 en vez de h1, ancla #contacto
+  embedded?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, embedded = false } = Astro.props;
+const Heading = embedded ? 'h2' : 'h1';
 const t = useTranslations(lang);
 const r = routes[lang];
 ---
 
-<section class="hero-columns relative overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24">
+<section
+  id={embedded ? 'contacto' : undefined}
+  class:list={['hero-columns relative overflow-hidden', embedded ? 'py-16 md:py-24' : 'pt-28 md:pt-36 pb-16 md:pb-24']}
+  style={embedded ? 'scroll-margin-top: 5rem' : undefined}
+>
   <div class="container-lg relative">
     <div class="grid lg:grid-cols-[1fr_1.1fr] gap-14 lg:gap-24 items-start">
       <div>
-        <h1 class="reveal fadeInUp giant-heading text-ink mb-0">
+        <Heading class="reveal fadeInUp giant-heading text-ink mb-0">
           <em class="block">{t('contact.giant.italic')}</em>
           <span class="block">{t('contact.giant.main')}</span>
-        </h1>
+        </Heading>
         <p class="reveal fadeInUp section-descr max-w-md mt-7" style="--reveal-delay:0.1s">
           {t('contact.subtitle')}
         </p>
