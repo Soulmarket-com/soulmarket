@@ -1,0 +1,186 @@
+---
+// Ilustración animada del hero de la landing de mantenimiento: ventana de
+// navegador con latido de monitorización (que termina en el corazón de la
+// marca), escudo, servidores con LEDs y órbita de copias de seguridad.
+// Dos capas por forma: .par (parallax de cursor, pointer-parallax.ts) y
+// .hha-* (bucle CSS), para que ambos transforms no se pisen.
+---
+
+<div class="parallax-art relative aspect-[4/5] rounded-xl overflow-hidden" style="background:var(--color-dark-1)">
+  <svg class="absolute inset-0 w-full h-full" viewBox="0 0 480 600" fill="none" aria-hidden="true">
+    <defs>
+      <pattern id="hha-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.4" fill="var(--color-paper)" opacity="0.09" />
+      </pattern>
+    </defs>
+    <rect width="480" height="600" fill="url(#hha-dots)" />
+
+    <!-- Órbita de copias de seguridad -->
+    <g class="par p3">
+      <circle cx="240" cy="270" r="200" stroke="var(--color-paper)" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="3 11" class="hha-spin-slow" />
+      <g class="hha-orbit">
+        <circle cx="240" cy="70" r="9" fill="var(--color-accent)" />
+        <circle cx="240" cy="470" r="6" fill="var(--color-secondary-1)" />
+      </g>
+    </g>
+
+    <!-- Ventana con latido -->
+    <g class="par p1">
+      <g class="hha-float-a">
+        <rect x="70" y="150" width="340" height="230" rx="18" fill="var(--color-paper)" />
+        <g fill="var(--color-gray-light-4)">
+          <circle cx="98" cy="176" r="6" />
+          <circle cx="118" cy="176" r="6" />
+          <circle cx="138" cy="176" r="6" />
+        </g>
+        <line x1="70" y1="200" x2="410" y2="200" stroke="var(--color-gray-light-3)" stroke-width="2" />
+        <path
+          class="hha-pulse"
+          d="M96 280 H176 L192 250 L212 316 L232 226 L248 280 H300"
+          stroke="var(--color-accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"
+          pathLength="100"
+        />
+        <g class="hha-heart">
+          <path
+            transform="translate(306 252) scale(0.62)"
+            d="M50 32 C 44 16, 22 12, 14 26 C 6 40, 16 56, 30 68 C 38 75, 46 82, 50 88 C 54 81, 63 74, 71 66 C 84 54, 94 39, 85 26 C 76 13, 55 17, 50 32 Z"
+            fill="var(--color-accent)"
+          />
+        </g>
+        <g fill="var(--color-gray-light-3)">
+          <rect class="hha-bar" x="96" y="334" width="150" height="10" rx="5" />
+          <rect class="hha-bar hha-bar-2" x="96" y="352" width="96" height="10" rx="5" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Servidores -->
+    <g class="par p2">
+      <g class="hha-float-b">
+        <g fill="var(--color-dark-3)" stroke="var(--color-paper)" stroke-opacity="0.18" stroke-width="2">
+          <rect x="44" y="412" width="190" height="44" rx="10" />
+          <rect x="44" y="466" width="190" height="44" rx="10" />
+          <rect x="44" y="520" width="190" height="44" rx="10" />
+        </g>
+        <g fill="var(--color-paper)" opacity="0.35">
+          <rect x="104" y="430" width="100" height="8" rx="4" />
+          <rect x="104" y="484" width="80" height="8" rx="4" />
+          <rect x="104" y="538" width="110" height="8" rx="4" />
+        </g>
+        <circle class="hha-led" cx="72" cy="434" r="7" fill="var(--color-accent)" />
+        <circle class="hha-led hha-led-2" cx="72" cy="488" r="7" fill="var(--color-primary-1)" />
+        <circle class="hha-led hha-led-3" cx="72" cy="542" r="7" fill="var(--color-secondary-1)" />
+      </g>
+    </g>
+
+    <!-- Escudo -->
+    <g class="par p3">
+      <g class="hha-float-c">
+        <path
+          d="M352 352 L416 376 L416 436 C 416 482, 386 510, 352 526 C 318 510, 288 482, 288 436 L288 376 Z"
+          fill="var(--color-secondary-1)" stroke="var(--color-dark-1)" stroke-width="6" stroke-linejoin="round"
+        />
+        <path class="hha-check" d="M322 438 L344 460 L384 414" stroke="var(--color-ink)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+      </g>
+    </g>
+
+    <!-- Estado -->
+    <g class="par p2">
+      <g class="hha-float-b">
+        <rect x="268" y="96" width="150" height="40" rx="20" fill="var(--color-dark-3)" stroke="var(--color-paper)" stroke-opacity="0.18" stroke-width="2" />
+        <circle class="hha-ping" cx="292" cy="116" r="7" fill="var(--color-accent)" />
+        <circle cx="292" cy="116" r="7" fill="var(--color-accent)" />
+        <text x="310" y="122" fill="var(--color-paper)" style="font-family: var(--font-family-sans)" font-size="16" font-weight="600" letter-spacing="1.5">EN LÍNEA</text>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<script>
+  import { initPointerParallax } from '../../scripts/pointer-parallax';
+  initPointerParallax();
+</script>
+
+<style>
+  .hha-spin-slow,
+  .hha-orbit,
+  .hha-heart,
+  .hha-led,
+  .hha-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .hha-orbit {
+    transform-box: view-box;
+    transform-origin: 240px 270px;
+    animation: hha-rotate 18s linear infinite;
+  }
+  .hha-spin-slow { animation: hha-rotate 60s linear infinite reverse; }
+
+  .hha-float-a { animation: hha-float 6s ease-in-out infinite; }
+  .hha-float-b { animation: hha-float 7s ease-in-out -2s infinite; }
+  .hha-float-c { animation: hha-float 5s ease-in-out -1s infinite; }
+
+  /* Latido: la línea se dibuja, el corazón late, la línea se borra */
+  .hha-pulse {
+    stroke-dasharray: 100;
+    animation: hha-draw 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  .hha-heart { animation: hha-beat 3.2s ease-in-out infinite; }
+
+  .hha-check {
+    stroke-dasharray: 100;
+    animation: hha-check 6s ease-in-out infinite;
+  }
+
+  .hha-bar { animation: hha-shimmer 2.4s ease-in-out infinite; }
+  .hha-bar-2 { animation-delay: 0.4s; }
+
+  .hha-led { animation: hha-blink 2.2s ease-in-out infinite; }
+  .hha-led-2 { animation-delay: 0.7s; }
+  .hha-led-3 { animation-delay: 1.4s; }
+
+  .hha-ping { animation: hha-ping 2s ease-out infinite; }
+
+  @keyframes hha-rotate { to { transform: rotate(360deg); } }
+  @keyframes hha-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes hha-draw {
+    0% { stroke-dashoffset: 100; }
+    45%, 60% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -100; }
+  }
+  @keyframes hha-beat {
+    0%, 40%, 70%, 100% { transform: scale(1); }
+    50% { transform: scale(1.22); }
+    58% { transform: scale(1.05); }
+    63% { transform: scale(1.15); }
+  }
+  @keyframes hha-check {
+    0%, 8% { stroke-dashoffset: 100; }
+    25%, 85% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 100; }
+  }
+  @keyframes hha-shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  @keyframes hha-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes hha-ping {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hha-orbit, .hha-spin-slow, .hha-float-a, .hha-float-b, .hha-float-c,
+    .hha-pulse, .hha-heart, .hha-check, .hha-bar, .hha-led, .hha-ping {
+      animation: none;
+    }
+    .hha-pulse, .hha-check { stroke-dashoffset: 0; }
+  }
+</style>
