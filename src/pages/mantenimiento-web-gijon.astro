@@ -1,0 +1,319 @@
+---
+// Landing de captación (anuncios + búsquedas "mantenimiento web Gijón").
+// Solo ES: los textos viven aquí y no en ui.ts; si se traduce, moverlos.
+// Fuente: docs/Nuevas ideas/planes_de_alojamiento_y_mantenimiento_web.md
+import Base from '../layouts/Base.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import AnimatedButton from '../components/ui/AnimatedButton.astro';
+import HostingHeroArt from '../components/ui/HostingHeroArt.astro';
+
+const plans = [
+  {
+    name: 'Web Estática',
+    price: '19',
+    forWho: 'Para las webs que desarrollamos nosotros sin WordPress: rápidas y prácticamente imposibles de hackear.',
+    bullets: [
+      'Sin plugins ni base de datos que vigilar',
+      'Velocidad máxima servida desde CDN',
+      'Historial completo de versiones',
+      'SSL, monitorización 24/7 y DNS',
+      'Respuesta en 1 día laborable',
+    ],
+  },
+  {
+    name: 'Plan Esencial',
+    price: '35',
+    forWho: 'Webs corporativas, portfolios o landing pages en WordPress que necesitan estabilidad sin cambios frecuentes.',
+    bullets: [
+      'Alojamiento NVMe en Europa (RGPD)',
+      'SSL, firewall y monitorización 24/7',
+      'Copias diarias externas (15 días)',
+      'Actualizaciones mensuales',
+      'Gestión técnica de DNS',
+      'Respuesta en 1 día laborable',
+    ],
+  },
+  {
+    name: 'Plan Profesional',
+    price: '55',
+    featured: true,
+    forWho: 'Pymes, negocios locales, clínicas y despachos cuya web es una herramienta activa de captación.',
+    bullets: [
+      'Todo lo del Plan Esencial',
+      'Actualizaciones semanales con revisión visual',
+      '30 min/mes de cambios de contenido',
+      'Copias diarias externas (30 días)',
+      'Caché avanzada e informe mensual',
+      'Respuesta en 8 h laborables',
+    ],
+  },
+  {
+    name: 'Plan E-commerce',
+    price: '129',
+    forWho: 'Tiendas online (WooCommerce), plataformas de reservas o webs críticas donde cada minuto cuenta.',
+    bullets: [
+      'Todo lo del Plan Profesional',
+      'Copias cada 6 horas (30 días)',
+      'Entorno de pruebas antes de actualizar',
+      '60 min/mes de cambios y mejoras',
+      'Alto rendimiento',
+      'Respuesta prioritaria en 4 h laborables',
+    ],
+  },
+];
+
+const comparison: [string, string, string, string, string][] = [
+  ['Para qué webs', 'Hechas por Soulmarket', 'WordPress informativo', 'WordPress de captación', 'Tiendas y reservas'],
+  ['Alojamiento en Europa (RGPD)', 'CDN + servidor europeo', 'NVMe', 'NVMe', 'NVMe alto rendimiento'],
+  ['Certificado SSL y HTTPS', 'Incluido', 'Incluido', 'Incluido', 'Incluido'],
+  ['Monitorización automática 24/7', 'Incluida', 'Incluida', 'Incluida', 'Incluida'],
+  ['Tiempo de respuesta', '1 día laborable', '1 día laborable', '8 h laborables', '4 h laborables (prioritario)'],
+  ['Copias de seguridad', 'Versionado completo', 'Diarias (15 días)', 'Diarias (30 días)', 'Cada 6 h (30 días)'],
+  ['Actualizaciones', 'No necesarias', 'Mensuales', 'Semanales + revisión', 'Semanales + pruebas'],
+  ['Seguridad', 'Superficie mínima', 'Firewall básico', 'Firewall avanzado + anti-malware', 'Firewall avanzado + anti-malware'],
+  ['Velocidad', 'Máxima (HTML estático)', 'Caché estándar', 'Caché avanzada', 'Alto rendimiento'],
+  ['Cambios de contenido', '—', '—', '30 min / mes', '60 min / mes'],
+  ['Informe mensual', '—', '—', 'Incluido', 'Incluido'],
+];
+
+const mail = [
+  { name: 'Correo Básico', vendor: 'Zoho Mail', price: '3', forWho: 'Correo fiable con tu dominio, sin extras.' },
+  { name: 'Google Workspace', vendor: 'Gmail, Drive, Meet', price: '9', forWho: 'Equipos que trabajan con las herramientas de Google.' },
+  { name: 'Microsoft 365', vendor: 'Outlook, Teams, Office', price: '9', forWho: 'Equipos que usan Outlook y documentos de Office.' },
+];
+
+const faqs = [
+  {
+    q: '¿Hay compromiso de permanencia?',
+    a: 'No. Facturamos de forma mensual (o anual con 1 mes de descuento) y puedes darte de baja cuando quieras avisando con 15 días de antelación.',
+  },
+  {
+    q: '¿El dominio y la web siguen siendo míos?',
+    a: 'Siempre. El dominio se registra a tu nombre y, si decides irte a otro proveedor, te entregamos una copia completa de tus archivos y base de datos sin coste.',
+  },
+  {
+    q: '¿Qué pasa si mi web se cae o tiene un problema?',
+    a: 'La monitorización nos avisa al instante, a cualquier hora. Dentro del tiempo de respuesta de tu plan restauramos la última copia de seguridad limpia, sin coste extra. Si un ataque exige trabajo adicional (limpieza a fondo o reconstrucción), te lo presupuestamos antes de empezar; en los planes con bolsa de minutos, se descuenta primero de ella.',
+  },
+  {
+    q: '¿Qué diferencia hay entre una web estática y un WordPress?',
+    a: 'WordPress genera cada página al vuelo y depende de plugins que hay que actualizar constantemente. Una web estática se entrega ya construida: más rápida, más segura y más barata de mantener. Si no necesitas editar el contenido tú mismo a diario, suele ser la mejor opción.',
+  },
+  {
+    q: '¿Puedo traer mi web actual aunque no la hayáis hecho vosotros?',
+    a: 'Sí, en los planes WordPress. Antes de darla de alta hacemos una revisión inicial gratuita para detectar problemas de seguridad o plugins abandonados.',
+  },
+];
+
+const heart =
+  'M50 32 C 44 16, 22 12, 14 26 C 6 40, 16 56, 30 68 C 38 75, 46 82, 50 88 C 54 81, 63 74, 71 66 C 84 54, 94 39, 85 26 C 76 13, 55 17, 50 32 Z';
+---
+
+<Base
+  landing
+  lang="es"
+  title="Mantenimiento web en Gijón: alojamiento, seguridad y copias"
+  description="Planes de alojamiento y mantenimiento web en Gijón desde 19 €/mes: servidores en la UE (RGPD), SSL, copias diarias, actualizaciones y soporte con personas reales."
+>
+  <!-- Hero -->
+  <header class="hero-columns relative overflow-hidden pt-28 md:pt-36 pb-12 md:pb-16">
+    <div class="container-lg relative grid lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-center">
+      <div>
+        <p class="reveal fadeInUp section-caption">Alojamiento · seguridad · mantenimiento</p>
+        <!-- Columna con gap fijo: las tres líneas quedan equidistantes pese a sus tamaños distintos -->
+        <h1 class="reveal fadeInUp giant-heading landing-title text-ink mb-0" style="--reveal-delay:0.05s">
+          <span>Tu web</span>
+          <span class="hero-giant-em landing-title-em">rápida, segura y al día.</span>
+          <span class="landing-title-sm">Sin preocuparte de nada.</span>
+        </h1>
+        <p class="reveal fadeInUp section-descr max-w-xl mt-8" style="--reveal-delay:0.1s">
+          Servidores en la Unión Europea, copias de seguridad diarias y actualizaciones hechas por nosotros.
+          Estamos en Gijón: si algo pasa, hablas con una persona, no con un ticket.
+        </p>
+        <div class="reveal fadeInUp mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style="--reveal-delay:0.15s">
+          <AnimatedButton href="#planes" variant="grad" size="large">Ver planes</AnimatedButton>
+          <span class="font-display italic font-medium text-2xl md:text-3xl text-accent">desde 19 €/mes</span>
+        </div>
+      </div>
+      <div class="reveal fadeInUp w-full max-w-md mx-auto lg:max-w-none" style="--reveal-delay:0.2s">
+        <HostingHeroArt />
+      </div>
+    </div>
+  </header>
+
+  <!-- Planes -->
+  <section id="planes" class="py-16 md:py-24 border-t border-border" style="scroll-margin-top: 5rem">
+    <div class="container-lg">
+      <p class="section-caption">Planes</p>
+      <h2 class="section-title-small text-ink mb-12">Elige cuánto quieres olvidarte de tu web</h2>
+
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        {plans.map((p, i) => (
+          <article
+            class:list={[
+              'reveal fadeInUp relative flex flex-col rounded-xl p-7 border',
+              p.featured ? 'bg-ink text-paper border-ink' : 'bg-surface border-border',
+            ]}
+            style={`--reveal-delay:${i * 0.05}s`}
+          >
+            {p.featured && (
+              <span class="absolute -top-3 left-7 rounded-full bg-accent text-ink text-xs font-bold uppercase tracking-widest px-3 py-1">
+                Más elegido
+              </span>
+            )}
+            <h3 class="font-display text-2xl font-semibold">{p.name}</h3>
+            <p class="mt-3 flex items-baseline gap-1">
+              <span class="font-display text-5xl font-semibold">{p.price} €</span>
+              <span class:list={['text-sm', p.featured ? 'text-paper/70' : 'text-muted']}>/ mes</span>
+            </p>
+            <p class:list={['mt-4 text-sm leading-relaxed', p.featured ? 'text-paper/80' : 'text-muted']}>{p.forWho}</p>
+            <ul class="mt-6 space-y-2.5 flex-1">
+              {p.bullets.map((b) => (
+                <li class="flex items-start gap-2.5 text-sm leading-snug">
+                  <svg class="w-3.5 h-3.5 mt-0.5 shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d={heart} fill="var(--color-accent)" />
+                  </svg>
+                  {b}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#contacto"
+              data-plan={p.name}
+              class:list={['btn-mod btn-small justify-center mt-8', p.featured ? 'btn-grad' : 'btn-border']}
+            >
+              Quiero este plan
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-6 text-sm text-muted">Precios sin IVA. Sin permanencia: baja con 15 días de aviso.</p>
+
+      <h3 class="font-display text-2xl font-semibold text-ink mt-20 mb-6">Comparativa completa</h3>
+      <div class="overflow-x-auto rounded-xl border border-border">
+        <table class="w-full min-w-[720px] text-sm text-left">
+          <thead class="bg-surface">
+            <tr>
+              <th scope="col" class="p-4 font-semibold text-left">Características</th>
+              {plans.map((p) => <th scope="col" class="p-4 font-semibold text-left">{p.name}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-border">
+              <th scope="row" class="p-4 font-semibold text-left">Cuota mensual</th>
+              {plans.map((p) => <td class="p-4 font-semibold">{p.price} €</td>)}
+            </tr>
+            {comparison.map(([label, ...cells]) => (
+              <tr class="border-t border-border">
+                <th scope="row" class="p-4 font-medium text-ink text-left">{label}</th>
+                {cells.map((c) => <td class="p-4 text-muted">{c}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Correo -->
+  <section class="section-gap bg-ink light-content">
+    <div class="container-lg">
+      <p class="section-caption">Correo profesional</p>
+      <h2 class="section-title-small text-white mb-4">Correo con tu dominio, que no acaba en spam</h2>
+      <p class="text-white/70 max-w-2xl mb-12">
+        Somos distribuidores de los principales proveedores. Tú eliges la opción; nosotros lo configuramos y lo gestionamos.
+      </p>
+      <div class="grid md:grid-cols-3 gap-6">
+        {mail.map((m) => (
+          <div class="rounded-xl border border-white/15 p-7">
+            <h3 class="font-display text-xl font-semibold text-white">{m.name}</h3>
+            <p class="text-xs uppercase tracking-widest text-white/50 mt-1">{m.vendor}</p>
+            <p class="mt-4 text-white">
+              <span class="text-sm text-white/60">desde </span>
+              <span class="font-display text-4xl font-semibold">{m.price} €</span>
+              <span class="text-sm text-white/60"> / buzón / mes + IVA</span>
+            </p>
+            <p class="mt-4 text-sm text-white/70">{m.forWho}</p>
+          </div>
+        ))}
+      </div>
+      <ul class="mt-10 space-y-3 text-white/80 max-w-3xl">
+        <li><strong class="text-white">Alta y configuración: 50 € + IVA (pago único por dominio).</strong> Creación de buzones, registros DNS y seguridad SPF, DKIM y DMARC.</li>
+        <li><strong class="text-white">Migración de tu correo actual:</strong> presupuesto según volumen.</li>
+        <li><strong class="text-white">Las cuentas van a tu nombre:</strong> si algún día te vas, tu correo se va contigo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Dominios y extras -->
+  <section class="py-16 md:py-20">
+    <div class="container-lg grid md:grid-cols-2 gap-8">
+      <div class="rounded-xl bg-surface p-7">
+        <h2 class="font-display text-2xl font-semibold text-ink">Dominio .es / .com</h2>
+        <p class="mt-2 font-display italic text-3xl text-accent">15 € / año <span class="text-base not-italic text-muted">+ IVA</span></p>
+        <p class="mt-3 text-sm text-muted">Registro o renovación, siempre a tu nombre.</p>
+      </div>
+      <div class="rounded-xl bg-surface p-7">
+        <h2 class="font-display text-2xl font-semibold text-ink">Hora de soporte o desarrollo</h2>
+        <p class="mt-2 font-display italic text-3xl text-accent">50 € / hora <span class="text-base not-italic text-muted">+ IVA</span></p>
+        <p class="mt-3 text-sm text-muted">Para trabajos fuera de la bolsa de minutos de tu plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 md:py-24 border-t border-border">
+    <div class="container-lg max-w-3xl">
+      <p class="section-caption">Preguntas frecuentes</p>
+      <h2 class="section-title-small text-ink mb-10">Lo que nos suelen preguntar</h2>
+      <div class="divide-y divide-border border-y border-border">
+        {faqs.map((f) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-ink">
+              {f.q}
+              <span class="text-accent text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-muted leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="border-t border-border">
+    <ContactSection lang="es" embedded />
+  </div>
+</Base>
+
+<script>
+  // "Quiero este plan" → escribe el plan en el mensaje, sin pisar lo que ya haya escrito el usuario
+  const message = document.getElementById('message') as HTMLTextAreaElement | null;
+  document.querySelectorAll<HTMLAnchorElement>('[data-plan]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (!message) return;
+      const prefix = `Me interesa: ${link.dataset.plan}. `;
+      const current = message.value.trim();
+      // Solo se sustituye nuestro prefijo; lo que el usuario escribió se conserva
+      if (current === '') message.value = prefix;
+      else if (/^Me interesa: [^.]*\.\s*/.test(current)) message.value = current.replace(/^Me interesa: [^.]*\.\s*/, prefix);
+    });
+  });
+</script>
+
+<style>
+  .landing-title {
+    display: flex;
+    flex-direction: column;
+    row-gap: clamp(0.6rem, 1.5vw, 1.35rem);
+  }
+  /* line-height 0.8 en todas: la caja de cada línea se ciñe a la letra y el gap manda */
+  .landing-title > span { line-height: 0.8; }
+  .landing-title-em {
+    margin-left: 0;
+    font-weight: 460;
+    text-transform: lowercase;
+    font-size: clamp(1.16rem, 0.52rem + 3.71vw, 3.77rem);
+  }
+  .landing-title-sm { font-size: clamp(1.35rem, 0.5rem + 2.4vw, 2.7rem); }
+</style>

@@ -72,6 +72,7 @@ fecha; al hacer cambios de SEO, documentarlos aquí.
 | Calendario editorial: 3-4 artículos más orientados a keywords transaccionales/locales | ⬜ pendiente (tarea #10) |
 | Sustituir portfolio mock por casos reales con métricas (E-E-A-T) | ⬜ pendiente (tarea #4) |
 | Textos alternativos descriptivos al meter imágenes reales | ⬜ recordatorio |
+| **2026-12-01** Landing `/mantenimiento-web-gijon` (keyword objetivo "mantenimiento web Gijón"): indexable, solo ES, sin hreflang (no tiene equivalente EN), sin menú (destino de anuncios). Precios de planes en HTML; schema `Offer` pendiente si se quieren precios en resultados | ✅ 2026-12-01 |
 
 ---
 

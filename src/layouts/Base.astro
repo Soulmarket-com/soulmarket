@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getLangFromUrl, useTranslations, withBase, translatePath } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, withBase, translatePath, routes } from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -11,9 +11,11 @@ interface Props {
   lang?: 'es' | 'en';
   type?: 'website' | 'article';
   noindex?: boolean;
+  // Landing de captación: cabecera solo logo y pie mínimo, sin navegación
+  landing?: boolean;
 }
 
-const { title, description, image = '/og/soulmarket.webp', lang, type = 'website', noindex = false } = Astro.props;
+const { title, description, image = '/og/soulmarket.webp', lang, type = 'website', noindex = false, landing = false } = Astro.props;
 
 const resolvedLang = lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(resolvedLang);
@@ -45,16 +47,15 @@ const schema = JSON.stringify({
   url: siteUrl,
   email: 'hola@soulmarket.es',
   description: resolvedLang === 'es'
-    ? 'Diseño web, fotografía, video y marketing digital para marcas que quieren destacar.'
-    : 'Web design, photography, video and digital marketing for brands that want to stand out.',
+    ? 'Diseño, desarrollo y mantenimiento web: alojamiento, seguridad, IA, marca, vídeo y marketing digital.'
+    : 'Web design, development and maintenance: hosting, security, AI, branding, video and digital marketing.',
   founder: { '@type': 'Person', name: 'José Miguel Díaz' },
   employee: [
-    { '@type': 'Person', name: 'José Miguel Díaz', jobTitle: 'Development & Technical Direction' },
-    { '@type': 'Person', name: 'Marcela Talero', jobTitle: 'Marketing & Communications' },
+    { '@type': 'Person', name: 'José Miguel Díaz', jobTitle: 'Development, Systems & Digital Marketing' },
     { '@type': 'Person', name: 'Sergio Guild', jobTitle: 'Audiovisual Direction' },
   ],
   knowsLanguage: ['es', 'en'],
-  serviceType: ['Web Design', 'Graphic Design', 'Photography', 'Digital Marketing'],
+  serviceType: ['Web Design', 'Web Development', 'Web Hosting', 'Website Maintenance', 'Web Security', 'Graphic Design', 'Photography', 'Digital Marketing'],
 });
 ---
 
@@ -99,11 +100,30 @@ const schema = JSON.stringify({
   </head>
   <body>
     <a href="#main" class="skip-link">{t('skip.content')}</a>
-    <Header lang={resolvedLang} />
+    {landing ? (
+      <header class="site-header is-scrolled fixed top-0 left-0 right-0 z-50">
+        <nav class="site-header-nav relative flex items-center justify-between">
+          <a href="#main" class="site-logo font-display font-semibold text-xl tracking-tight transition-colors">
+            soulmarket<span class="text-accent">.</span>
+          </a>
+        </nav>
+      </header>
+    ) : (
+      <Header lang={resolvedLang} />
+    )}
     <main id="main">
       <slot />
     </main>
-    <Footer lang={resolvedLang} />
+    {landing ? (
+      <footer class="bg-ink text-white/60">
+        <div class="container-lg py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+          <p>&copy; {new Date().getFullYear()} Soulmarket · <a href="mailto:hola@soulmarket.es" class="hover:text-white transition-colors">hola@soulmarket.es</a></p>
+          <a href={routes[resolvedLang].privacy} class="hover:text-white transition-colors">{t('footer.privacy')}</a>
+        </div>
+      </footer>
+    ) : (
+      <Footer lang={resolvedLang} />
+    )}
 
     <script>
       // Scroll-reveal: toggles `.is-visible` on any `.reveal` element once it
