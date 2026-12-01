@@ -3,7 +3,7 @@
 // absoluto dentro de un bloque .parallax-art; las capas .par p1/p2/p3 siguen
 // al cursor vía scripts/pointer-parallax.ts. Usado en la home y en /servicios.
 interface Props {
-  art: 'web' | 'uxui' | 'design' | 'media' | 'marketing' | 'other';
+  art: 'web' | 'care' | 'uxui' | 'design' | 'media' | 'marketing' | 'other';
 }
 
 const { art } = Astro.props;
@@ -26,6 +26,22 @@ const { art } = Astro.props;
     <g class="par p3">
       <path d="M282 176 L282 218 L294 206 L304 226 L314 220 L304 201 L320 199 Z" fill="var(--color-ink)" stroke="var(--color-paper)" stroke-width="3" stroke-linejoin="round" />
     </g>
+  </svg>
+)}
+{art === 'care' && (
+  <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+    <g class="par p1" fill="var(--color-paper)">
+      <rect x="92" y="78" width="150" height="40" rx="8" />
+      <rect x="92" y="130" width="150" height="40" rx="8" />
+      <rect x="92" y="182" width="150" height="40" rx="8" />
+    </g>
+    <g class="par p1" fill="var(--color-accent)">
+      <circle cx="114" cy="98" r="6" />
+      <circle cx="114" cy="150" r="6" />
+      <circle cx="114" cy="202" r="6" />
+    </g>
+    <path class="par p2" d="M272 92 L322 110 L322 156 C 322 192, 298 214, 272 226 C 246 214, 222 192, 222 156 L222 110 Z" fill="var(--color-secondary-1)" stroke="var(--color-dark-3)" stroke-width="5" stroke-linejoin="round" />
+    <path class="par p3" d="M250 158 L266 174 L296 140" stroke="var(--color-ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
 )}
 {art === 'uxui' && (

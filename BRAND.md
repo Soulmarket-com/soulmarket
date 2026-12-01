@@ -1,16 +1,15 @@
 # Manual de marca — Soulmarket
 
-> Documento vivo. Última actualización: 2026-07-16. Si algo aquí deja de ser cierto (cambia el tono, se añade un servicio, se rediseña la paleta), actualízalo — es la referencia que usamos nosotros y cualquier IA (Claude Design, Claude Code) para generar contenido on-brand.
+> Documento vivo. Última actualización: 2026-12-01. Si algo aquí deja de ser cierto (cambia el tono, se añade un servicio, se rediseña la paleta), actualízalo — es la referencia que usamos nosotros y cualquier IA (Claude Design, Claude Code) para generar contenido on-brand.
 
 ## 1. Quiénes somos
 
-Soulmarket es una agencia de tres personas en España:
+Soulmarket es un equipo de dos personas en España:
 
-- **José Miguel Díaz** — desarrollo y dirección técnica
-- **Marcela Talero** — marketing y comunicación
+- **José Miguel Díaz** — desarrollo, sistemas y marketing digital
 - **Sergio Guild** — dirección audiovisual
 
-Servicios: diseño/desarrollo web (el buque insignia), diseño gráfico, foto/vídeo y marketing digital. Público objetivo: **autónomos y pequeñas empresas** que necesitan presencia digital y no tienen presupuesto ni paciencia para una agencia grande y lenta.
+Servicios: diseño y desarrollo web (el buque insignia), alojamiento, mantenimiento y seguridad web, IA y automatización, branding y diseño gráfico, foto/vídeo y marketing digital. Prioridad de comunicación: **diseño, desarrollo, alojamiento, mantenimiento y seguridad** van siempre por delante del resto. Público objetivo: **autónomos y pequeñas empresas** que necesitan presencia digital y no tienen presupuesto ni paciencia para una agencia grande y lenta.
 
 ### Misión
 > Ayudar a marcas y negocios a construir una presencia digital sólida, con webs rápidas y un diseño que representa lo que de verdad hacen.
@@ -51,7 +50,7 @@ Frases reales del sitio que capturan el tono (úsalas como referencia de registr
 
 **Equipo pequeño, trato directo.** No hay account managers ni departamentos — hablas con quien hace el trabajo, desde el primer día hasta la entrega. Es la razón por la que existe el precio ajustado (sin la estructura de una agencia grande) y la razón por la que el proceso es rápido (sin capas de aprobación internas).
 
-Mensaje secundario: **todo bajo un mismo techo** — web, diseño gráfico, foto/vídeo y marketing digital con un único criterio y una sola persona de contacto, en vez de coordinar tres proveedores distintos.
+Mensaje secundario: **todo bajo un mismo techo** — diseño, desarrollo, alojamiento y mantenimiento web, diseño gráfico, foto/vídeo y marketing digital con un único criterio y una sola persona de contacto, en vez de coordinar tres proveedores distintos.
 
 ## 4. Identidad visual
 

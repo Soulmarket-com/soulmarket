@@ -5,7 +5,7 @@ import AnimatedButton from '../ui/AnimatedButton.astro';
 
 export interface ServiceDetailItem {
   id: string;
-  art: 'web' | 'uxui' | 'design' | 'media' | 'marketing';
+  art: 'web' | 'care' | 'uxui' | 'design' | 'media' | 'marketing';
   title: string;
   desc: string;
   bullets: string[];
@@ -23,6 +23,7 @@ const r = routes[lang];
 
 const artBg: Record<ServiceDetailItem['art'], string> = {
   web: 'var(--color-dark-1)',
+  care: 'var(--color-dark-3)',
   uxui: 'var(--color-secondary-1)',
   design: 'var(--color-accent)',
   media: 'var(--color-gray-light-3)',

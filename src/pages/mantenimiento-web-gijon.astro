@@ -67,10 +67,10 @@ const comparison: [string, string, string, string, string][] = [
   ['Alojamiento en Europa (RGPD)', 'CDN + servidor europeo', 'NVMe', 'NVMe', 'NVMe alto rendimiento'],
   ['Certificado SSL y HTTPS', 'Incluido', 'Incluido', 'Incluido', 'Incluido'],
   ['Monitorización automática 24/7', 'Incluida', 'Incluida', 'Incluida', 'Incluida'],
-  ['Tiempo de respuesta', '1 día laborable', '1 día laborable', '8 h laborables', '4 h laborables'],
+  ['Tiempo de respuesta', '1 día laborable', '1 día laborable', '8 h laborables', '4 h laborables (prioritario)'],
   ['Copias de seguridad', 'Versionado completo', 'Diarias (15 días)', 'Diarias (30 días)', 'Cada 6 h (30 días)'],
   ['Actualizaciones', 'No necesarias', 'Mensuales', 'Semanales + revisión', 'Semanales + pruebas'],
-  ['Seguridad', 'Superficie mínima', 'Firewall básico', 'Firewall + anti-malware', 'Firewall + anti-malware'],
+  ['Seguridad', 'Superficie mínima', 'Firewall básico', 'Firewall avanzado + anti-malware', 'Firewall avanzado + anti-malware'],
   ['Velocidad', 'Máxima (HTML estático)', 'Caché estándar', 'Caché avanzada', 'Alto rendimiento'],
   ['Cambios de contenido', '—', '—', '30 min / mes', '60 min / mes'],
   ['Informe mensual', '—', '—', 'Incluido', 'Incluido'],
@@ -92,8 +92,8 @@ const faqs = [
     a: 'Siempre. El dominio se registra a tu nombre y, si decides irte a otro proveedor, te entregamos una copia completa de tus archivos y base de datos sin coste.',
   },
   {
-    q: '¿Qué pasa si mi web se cae o sufre un ataque?',
-    a: 'La monitorización nos avisa al instante, a cualquier hora. Dentro del tiempo de respuesta de tu plan restauramos la última copia limpia y aplicamos las medidas necesarias, sin coste extra.',
+    q: '¿Qué pasa si mi web se cae o tiene un problema?',
+    a: 'La monitorización nos avisa al instante, a cualquier hora. Dentro del tiempo de respuesta de tu plan restauramos la última copia de seguridad limpia, sin coste extra. Si un ataque exige trabajo adicional (limpieza a fondo o reconstrucción), te lo presupuestamos antes de empezar; en los planes con bolsa de minutos, se descuenta primero de ella.',
   },
   {
     q: '¿Qué diferencia hay entre una web estática y un WordPress?',
@@ -135,7 +135,7 @@ const heart =
           <span class="font-display italic font-medium text-2xl md:text-3xl text-accent">desde 19 €/mes</span>
         </div>
       </div>
-      <div class="reveal fadeInRight hidden lg:block" style="--reveal-delay:0.2s">
+      <div class="reveal fadeInUp w-full max-w-md mx-auto lg:max-w-none" style="--reveal-delay:0.2s">
         <HostingHeroArt />
       </div>
     </div>
@@ -232,14 +232,14 @@ const heart =
             <p class="mt-4 text-white">
               <span class="text-sm text-white/60">desde </span>
               <span class="font-display text-4xl font-semibold">{m.price} €</span>
-              <span class="text-sm text-white/60"> / buzón / mes</span>
+              <span class="text-sm text-white/60"> / buzón / mes + IVA</span>
             </p>
             <p class="mt-4 text-sm text-white/70">{m.forWho}</p>
           </div>
         ))}
       </div>
       <ul class="mt-10 space-y-3 text-white/80 max-w-3xl">
-        <li><strong class="text-white">Alta y configuración: 50 € (pago único por dominio).</strong> Creación de buzones, registros DNS y seguridad SPF, DKIM y DMARC.</li>
+        <li><strong class="text-white">Alta y configuración: 50 € + IVA (pago único por dominio).</strong> Creación de buzones, registros DNS y seguridad SPF, DKIM y DMARC.</li>
         <li><strong class="text-white">Migración de tu correo actual:</strong> presupuesto según volumen.</li>
         <li><strong class="text-white">Las cuentas van a tu nombre:</strong> si algún día te vas, tu correo se va contigo.</li>
       </ul>
@@ -251,12 +251,12 @@ const heart =
     <div class="container-lg grid md:grid-cols-2 gap-8">
       <div class="rounded-xl bg-surface p-7">
         <h2 class="font-display text-2xl font-semibold text-ink">Dominio .es / .com</h2>
-        <p class="mt-2 font-display italic text-3xl text-accent">15 € / año</p>
+        <p class="mt-2 font-display italic text-3xl text-accent">15 € / año <span class="text-base not-italic text-muted">+ IVA</span></p>
         <p class="mt-3 text-sm text-muted">Registro o renovación, siempre a tu nombre.</p>
       </div>
       <div class="rounded-xl bg-surface p-7">
         <h2 class="font-display text-2xl font-semibold text-ink">Hora de soporte o desarrollo</h2>
-        <p class="mt-2 font-display italic text-3xl text-accent">50 € / hora</p>
+        <p class="mt-2 font-display italic text-3xl text-accent">50 € / hora <span class="text-base not-italic text-muted">+ IVA</span></p>
         <p class="mt-3 text-sm text-muted">Para trabajos fuera de la bolsa de minutos de tu plan.</p>
       </div>
     </div>

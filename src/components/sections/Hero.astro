@@ -42,14 +42,14 @@ const rotateDefault = rotateWords[0];
       {rotateWords ? (
         <>
           <span class="reveal fadeInUp block" style="--reveal-delay:0.05s">
-            <span class="hero-rotator" style={`--rotate-duration:${rotateWords.length * 2.5}s`}>
+            <span class="hero-rotator" style={`--rotate-duration:${rotateWords.length * 2}s`}>
               <span class="sr-only">{rotateWords.join(', ')}</span>
               {rotateWords.map((word, i) => (
                 <span
                   class="hero-rotator-word"
                   aria-hidden="true"
                   data-default={word === rotateDefault ? '' : undefined}
-                  style={`animation-delay:${i * 2.5}s`}
+                  style={`animation-delay:${i * 2}s`}
                 >{word}</span>
               ))}
             </span>
@@ -114,14 +114,20 @@ const rotateDefault = rotateWords[0];
 <style>
   .hero-rotator {
     display: inline-grid;
-    /* "Integración" es la palabra más larga del ciclo: se reduce un poco
-       la escala para que quepa sin desbordar en viewports normales. */
+    /* Escala reducida respecto al titular; en móvil se limita por vw para
+       que "Desarrollamos" (la palabra más larga) no desborde el viewport. */
     font-size: 0.78em;
     vertical-align: top;
-    /* Palabras cortas ("Marca") se alinean al borde derecho de la caja
-       (ancho de "Integración") en vez de quedarse pegadas a la
-       izquierda, sueltas del resto de la composición. */
-    justify-items: end;
+    /* Palabras alineadas a la izquierda dentro de la caja (ancho de la más larga). */
+    justify-items: start;
+  }
+
+  .hero-giant-line2 {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 767px) {
+    .hero-rotator { font-size: 9vw; }
   }
 
   .hero-rotator-word {
@@ -132,11 +138,12 @@ const rotateDefault = rotateWords[0];
     animation-fill-mode: backwards;
   }
 
+  /* Porcentajes calculados para 3 palabras (cada una ocupa 1/3 del ciclo). Si cambia el número de palabras en hero.giant.rotate, ajustar 30% y 33%. */
   @keyframes hero-rotate {
     0% { opacity: 0; transform: translateY(0.08em); }
-    4% { opacity: 1; transform: translateY(0); }
-    13% { opacity: 1; transform: translateY(0); }
-    17% { opacity: 0; transform: translateY(-0.08em); }
+    3% { opacity: 1; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(0); }
+    33% { opacity: 0; transform: translateY(-0.08em); }
     100% { opacity: 0; transform: translateY(-0.08em); }
   }
 

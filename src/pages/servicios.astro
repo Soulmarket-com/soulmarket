@@ -10,7 +10,38 @@ const t = useTranslations(lang);
 
 const services: ServiceDetailItem[] = [
   {
-    id: 'uxui',
+    id: 'web',
+    art: 'web',
+    title: t('service.web.title'),
+    desc: t('service.web.desc'),
+    bullets: [
+      'Diseño a medida, no plantillas',
+      'UX/UI optimizado para conversión',
+      'Optimizado para Core Web Vitals',
+      'SEO, GEO y navegación agéntica incluidos',
+      'Panel de gestión de contenido',
+      'Administración de bases de datos',
+    ],
+    price: 'Desde 800 €',
+  },
+  {
+    id: 'care',
+    art: 'care',
+    title: t('service.care.title'),
+    desc: t('service.care.desc'),
+    bullets: [
+      'Alojamiento web, dominios y correo profesional',
+      'Administración de servidores',
+      'Actualizaciones de software y plugins',
+      'Copias de seguridad periódicas',
+      'Monitorización de disponibilidad',
+      'Certificado SSL, protección frente a ataques y malware',
+      'Soporte directo cuando algo falla',
+    ],
+    price: 'Desde 19 €/mes',
+  },
+  {
+    id: 'ia',
     art: 'uxui',
     title: t('service.ia.title'),
     desc: t('service.ia.desc'),
@@ -23,38 +54,6 @@ const services: ServiceDetailItem[] = [
     ],
     price: 'Presupuesto a medida',
   },
-    {
-    id: 'web',
-    art: 'web',
-    title: t('service.web.title'),
-    desc: t('service.web.desc'),
-    bullets: [
-      'Diseño a medida, no plantillas',
-      'Optimizado para Core Web Vitals',
-      'SEO y GEO técnico incluido',
-      'Mantenimiento, actualizaciones y seguridad',
-      'Panel de gestión de contenido',
-      'UX/UI optimizado para conversión',
-      'Administración de bases de datos',
-      'Dominios, hosting, servidores y correos',
-    ],
-    price: 'Desde 800 €',
-  },
-  {
-    id: 'marketing',
-    art: 'marketing',
-    title: t('service.marketing.title'),
-    desc: t('service.marketing.desc'),
-    bullets: [
-      'Auditoría SEO y plan de acción',
-      'Estrategia de contenidos',
-      'Gestión de redes sociales',
-      'Campañas Google Ads / Meta Ads',
-      'Analítica web (Google Analytics 4)',
-      'Informe mensual de resultados',
-    ],
-    price: 'Desde 350 €/mes',
-  },
   {
     id: 'design',
     art: 'design',
@@ -66,30 +65,32 @@ const services: ServiceDetailItem[] = [
       'Manual de marca',
       'Materiales digitales (redes, plantillas)',
       'Formatos editables incluidos',
+      'Fotografía de producto o corporativa',
+      'Vídeo para web y redes sociales',
     ],
     price: 'Desde 400 €',
   },
   {
-    id: 'media',
-    art: 'media',
-    title: t('service.rrss.title'),
-    desc: t('service.rrss.desc'),
+    id: 'marketing',
+    art: 'marketing',
+    title: t('service.marketing.title'),
+    desc: t('service.marketing.desc'),
     bullets: [
-      'Fotografía de producto o corporativa',
-      'Video para redes sociales o web',
-      'Edición y retoque profesional',
-      'Entrega en múltiples formatos',
-      'Sesión en estudio o a domicilio',
+      'SEO, GEO y navegación agéntica',
+      'Gestión de redes sociales: estrategia, contenido y campañas',
+      'Estrategia de contenidos',
+      'Campañas Google Ads / Meta Ads',
+      'Analítica web (Google Analytics 4)',
+      'Informe mensual de resultados',
     ],
-    price: 'Desde 200 €',
+    price: 'Desde 350 €/mes',
   },
-  
 ];
 ---
 
 <Base
-  title="Servicios de diseño web, fotografía y marketing"
-  description="Diseño y desarrollo web, diseño gráfico, fotografía, video y marketing digital. Precios claros y presupuesto sin compromiso."
+  title="Servicios de diseño, desarrollo y mantenimiento web"
+  description="Diseño y desarrollo web, alojamiento, mantenimiento y seguridad, IA y automatización, branding, foto, vídeo y marketing digital. Precios claros y presupuesto sin compromiso."
   lang={lang}
 >
   <header class="hero-columns relative overflow-hidden pt-28 md:pt-36 pb-8 md:pb-12">

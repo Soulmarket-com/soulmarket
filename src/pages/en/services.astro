@@ -16,27 +16,41 @@ const services: ServiceDetailItem[] = [
     desc: t('service.web.desc'),
     bullets: [
       'Custom design, no templates',
-      'Core Web Vitals optimized',
-      'Technical SEO included',
-      'Responsive and accessible',
+      'Conversion-focused UX/UI',
+      'Core Web Vitals optimised',
+      'SEO, GEO and agentic browsing included',
       'Content management panel',
-      'Server management & administration',
       'Database administration',
-      'Domain and hosting owned by the client',
     ],
     price: 'From €800',
   },
   {
-    id: 'uxui',
-    art: 'uxui',
-    title: t('service.uxui.title'),
-    desc: t('service.uxui.desc'),
+    id: 'care',
+    art: 'care',
+    title: t('service.care.title'),
+    desc: t('service.care.desc'),
     bullets: [
-      'Research and information architecture',
-      'Wireframes and clickable prototypes',
-      'Interface design and component systems',
-      'Usability testing',
-      'Dev-ready handoff',
+      'Web hosting, domains and professional email',
+      'Server administration',
+      'Software and plugin updates',
+      'Regular backups',
+      'Uptime monitoring',
+      'SSL certificate, protection against attacks and malware',
+      'Direct support when something breaks',
+    ],
+    price: 'From €19/month',
+  },
+  {
+    id: 'ia',
+    art: 'uxui',
+    title: t('service.ia.title'),
+    desc: t('service.ia.desc'),
+    bullets: [
+      'AI integrations to automate repetitive tasks',
+      'Content automation for social media and blogs',
+      'ERP and CRM integrations to streamline client management',
+      'Smart forms and chatbots to improve user experience',
+      'AI-connected marketing campaigns to optimise results',
     ],
     price: 'Custom quote',
   },
@@ -51,22 +65,10 @@ const services: ServiceDetailItem[] = [
       'Brand guidelines',
       'Digital materials (social media, templates)',
       'Editable files included',
+      'Product or corporate photography',
+      'Video for web and social media',
     ],
     price: 'From €400',
-  },
-  {
-    id: 'media',
-    art: 'media',
-    title: t('service.media.title'),
-    desc: t('service.media.desc'),
-    bullets: [
-      'Product or corporate photography',
-      'Video for social media or web',
-      'Professional editing and retouching',
-      'Delivery in multiple formats',
-      'Studio or on-location shoots',
-    ],
-    price: 'From €200',
   },
   {
     id: 'marketing',
@@ -74,9 +76,9 @@ const services: ServiceDetailItem[] = [
     title: t('service.marketing.title'),
     desc: t('service.marketing.desc'),
     bullets: [
-      'SEO audit and action plan',
+      'SEO, GEO and agentic browsing',
+      'Social media management: strategy, content and campaigns',
       'Content strategy',
-      'Social media management',
       'Google Ads / Meta Ads campaigns',
       'Web analytics (Google Analytics 4)',
       'Monthly results report',
@@ -87,8 +89,8 @@ const services: ServiceDetailItem[] = [
 ---
 
 <Base
-  title="Web design, photography and marketing services"
-  description="Web design and development, graphic design, photography, video and digital marketing. Clear prices and a no-commitment quote."
+  title="Web design, development and maintenance services"
+  description="Web design and development, hosting, maintenance and security, AI and automation, branding, photo, video and digital marketing. Clear prices and a no-commitment quote."
   lang={lang}
 >
   <header class="hero-columns relative overflow-hidden pt-28 md:pt-36 pb-8 md:pb-12">
