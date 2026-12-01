@@ -284,10 +284,11 @@ const heart =
   document.querySelectorAll<HTMLAnchorElement>('[data-plan]').forEach((link) => {
     link.addEventListener('click', () => {
       if (!message) return;
+      const prefix = `Me interesa: ${link.dataset.plan}. `;
       const current = message.value.trim();
-      if (current === '' || current.startsWith('Me interesa:')) {
-        message.value = `Me interesa: ${link.dataset.plan}. `;
-      }
+      // Solo se sustituye nuestro prefijo; lo que el usuario escribió se conserva
+      if (current === '') message.value = prefix;
+      else if (/^Me interesa: [^.]*\.\s*/.test(current)) message.value = current.replace(/^Me interesa: [^.]*\.\s*/, prefix);
     });
   });
 </script>
