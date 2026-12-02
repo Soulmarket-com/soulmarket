@@ -100,6 +100,7 @@ Web profesional de agencia de dos personas: José Miguel Díaz (desarrollo/técn
 - `src/components/ui/` — piezas reutilizables (AnimatedButton, TypeWriter)
 - `src/pages/` — ES en raíz, EN espejado en `src/pages/en/`
 - `src/pages/styleguide.astro` — página interna de referencia visual
+- `public/api/lead.php` — formulario de contacto → Odoo CRM con el usuario `integracion@soulmarket.es` (API key persistente, config en `private/odoo.config.php` del servidor) + email de aviso con el lead completo, también si Odoo falla (`[SIN CRM]`). Detalle y cómo regenerar la clave en `ovhCloud/CLAUDE.md` (sección Odoo)
 - `src/pages/mantenimiento-web-gijon.astro` — landing de captación (anuncios/búsquedas) de los planes de alojamiento y mantenimiento: solo ES, sin menú (`<Base landing>`), formulario embebido (`<ContactSection embedded>`), ilustración `ui/HostingHeroArt.astro`. Precios y textos fuente en `docs/Nuevas ideas/planes_de_alojamiento_y_mantenimiento_web.md` (no versionado: contiene notas internas y el repo es público)
 
 ## Convenciones de diseño
