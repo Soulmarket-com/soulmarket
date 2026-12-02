@@ -204,7 +204,7 @@ export const ui = {
     'contact.privacy.link': 'política de privacidad',
     'contact.send': 'Enviar mensaje',
     'contact.sending': 'Enviando…',
-    'contact.success': 'Mensaje enviado. Te responderemos en menos de 24 h.',
+    'contact.success': '¡Mensaje enviado! Te responderemos en menos de 24\u00a0h.',
     'contact.error': 'Algo salió mal. Escríbenos directamente a hola@soulmarket.es',
 
     'cta.title': '¿Listo para empezar tu proyecto?',
@@ -429,7 +429,7 @@ export const ui = {
     'contact.privacy.link': 'privacy policy',
     'contact.send': 'Send message',
     'contact.sending': 'Sending…',
-    'contact.success': 'Message sent. We will reply within 24 h.',
+    'contact.success': 'Message sent! We will reply within 24\u00a0h.',
     'contact.error': 'Something went wrong. Email us directly at hola@soulmarket.es',
 
     'cta.title': 'Ready to start your project?',

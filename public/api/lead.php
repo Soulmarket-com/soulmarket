@@ -146,7 +146,7 @@ if (!empty($config['discord_webhook_url'])) {
     $ch = curl_init($config['discord_webhook_url']);
     curl_setopt_array($ch, [
         CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => json_encode(['content' => "🎯 Nuevo lead: **$name** — $odoo_link"]),
+        CURLOPT_POSTFIELDS     => json_encode(['username' => 'Lead Soulmarket', 'content' => "🎯 Nuevo lead: **$name** — $odoo_link"]),
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 5,
