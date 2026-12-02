@@ -38,11 +38,39 @@ if (!$name || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$phone_valid || !$m
     exit;
 }
 
+// Honeypot: bots que hacen POST directo. Se finge éxito para no darles pistas.
+if (trim((string)($body['website'] ?? '')) !== '') {
+    echo json_encode(['ok' => true]);
+    exit;
+}
+
 if (!$privacy) {
     http_response_code(422);
     echo json_encode(['error' => 'privacy_not_accepted']);
     exit;
 }
+
+// Aviso al equipo con el lead completo: se puede responder desde el propio
+// correo (Reply-To = cliente). Se llama también si Odoo falla, para no perder leads.
+function notify_lead(array $config, array $lead, ?string $odoo_link): void
+{
+    if (empty($config['notify_email'])) return;
+    $clean = fn(string $v) => str_replace(["\r", "\n"], ' ', $v);
+    $body = "Nombre: {$lead['name']}\nEmail: {$lead['email']}\nTeléfono: {$lead['phone']}\n"
+          . "Página: {$lead['source']}\nNewsletter: " . ($lead['newsletter'] ? 'sí' : 'no') . "\n\n"
+          . $lead['message'] . "\n\n---\n"
+          . ($odoo_link ? "Odoo: $odoo_link" : "⚠️ NO se pudo guardar en Odoo: este correo es la única copia del lead.");
+    mail(
+        $config['notify_email'],
+        mb_encode_mimeheader(($odoo_link ? '' : '[SIN CRM] ') . 'Nuevo lead — ' . $clean($lead['name']), 'UTF-8'),
+        $body,
+        "From: Web soulmarket.es <hola@soulmarket.es>\r\nReply-To: {$lead['email']}\r\n"
+          . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit",
+        '-f hola@soulmarket.es'
+    );
+}
+
+$lead = compact('name', 'email', 'phone', 'message', 'source', 'newsletter');
 
 function odoo_rpc(string $base_url, string $service, string $method, array $args): mixed
 {
@@ -74,6 +102,7 @@ $uid = odoo_rpc(
 );
 
 if (!$uid) {
+    notify_lead($config, $lead, null);
     http_response_code(502);
     echo json_encode(['error' => 'crm_unavailable']);
     exit;
@@ -102,6 +131,7 @@ $lead_id = odoo_rpc(
 );
 
 if (!$lead_id) {
+    notify_lead($config, $lead, null);
     http_response_code(502);
     echo json_encode(['error' => 'lead_failed']);
     exit;
@@ -110,14 +140,7 @@ if (!$lead_id) {
 // Avisos best-effort: si fallan, el lead ya está en Odoo y el formulario responde OK igual.
 $odoo_link = rtrim($config['public_url'] ?? 'https://erp.soulmarket.es', '/') . '/web#model=crm.lead&id=' . $lead_id . '&view_type=form';
 
-if (!empty($config['notify_email'])) {
-    mail(
-        $config['notify_email'],
-        'Nuevo lead — ' . $name,
-        "Nuevo lead recibido en soulmarket.es.\n\n" . $odoo_link,
-        'From: hola@soulmarket.es'
-    );
-}
+notify_lead($config, $lead, $odoo_link);
 
 if (!empty($config['discord_webhook_url'])) {
     $ch = curl_init($config['discord_webhook_url']);

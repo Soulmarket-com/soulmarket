@@ -200,6 +200,7 @@ const r = routes[lang];
             privacy: data.get('privacy') === 'on',
             lang: form.dataset.lang,
             source: location.pathname,
+            website: data.get('website'),
           }),
         });
         if (!res.ok) throw new Error(String(res.status));
