@@ -16,8 +16,10 @@ const contentHtml = marked.parse(post.content);
 ---
 
 <BlogPost
-  title={post.data.title}
-  description={post.data.description}
+  title={post.seoTitle || post.data.title}
+  description={post.seoDescription || post.data.description}
+  headline={post.data.title}
+  author={post.data.author}
   pubDate={post.data.pubDate}
   updatedDate={post.data.updatedDate}
   image={post.data.image}

@@ -24,6 +24,7 @@ const lang = 'en';
   description={item.data.description}
   image={item.data.image}
   lang={lang}
+  noindex
 >
   <ProjectDetail lang={lang} item={item} prev={prev} next={next}>
     <Fragment set:html={contentHtml} />

@@ -1,4 +1,4 @@
-# Soulmarket — soulmarket.com
+# Soulmarket — soulmarket.es
 
 Web profesional de agencia de dos personas: José Miguel Díaz (desarrollo/técnica/sistemas + marketing digital, de forma provisional hasta incorporar a alguien de marketing) y Sergio Guild (audiovisual). Marcela Talero salió del equipo (2026-12-01): no debe aparecer en la web ni en el contenido. Servicios, por prioridad: diseño/desarrollo web (estrella), alojamiento/mantenimiento/seguridad, IA y automatización, branding/diseño gráfico, video/fotografía y marketing digital. Portfolio + blog SEO + servicios con precios. Objetivo: captar clientes cuanto antes — priorizar velocidad, no over-engineer.
 

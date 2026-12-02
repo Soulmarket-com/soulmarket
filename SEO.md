@@ -74,6 +74,27 @@ fecha; al hacer cambios de SEO, documentarlos aquí.
 | Textos alternativos descriptivos al meter imágenes reales | ⬜ recordatorio |
 | **2026-12-01** Landing `/mantenimiento-web-gijon` (keyword objetivo "mantenimiento web Gijón"): indexable, solo ES, sin hreflang (no tiene equivalente EN), sin menú (destino de anuncios). Precios de planes en HTML; schema `Offer` pendiente si se quieren precios en resultados | ✅ 2026-12-01 |
 
+### Auditoría SEO + navegación agéntica (2026-12-02)
+
+| Acción | Estado | Dónde |
+|---|---|---|
+| **Fix:** `robots.txt` declaraba el sitemap en `soulmarket.com` (dominio ajeno). Ahora `soulmarket.es`; `/api/` fuera del rastreo; comentario explícito de que los bots de IA (GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot…) son bienvenidos | ✅ | `public/robots.txt` |
+| **Fix:** `BlogPosting` tenía author/publisher con `url` `soulmarket.com`. Ahora referencian la organización por `@id` (`https://soulmarket.es/#org`); autor `Person` si el campo `author` de Strapi trae un nombre de persona; `mainEntityOfPage`; `keywords` solo si hay tags | ✅ | `layouts/BlogPost.astro` |
+| **Fix:** `seoTitle`/`seoDescription` de Strapi se descargaban pero no se usaban. Ahora van a `<title>`/description/OG (el `<h1>` sigue siendo el título) | ✅ | `pages/blog/[slug].astro` (+ `en/`) |
+| `dateModified` desde `updatedAt` de Strapi, solo si se editó >1 día después de publicar | ✅ | `lib/strapi.ts` |
+| **Fix hreflang:** los alternates iban sin barra final (`/servicios`) frente a canonical y sitemap con barra → cada alternate era un 301. Unificado con barra | ✅ | `Base.astro` |
+| **Contenido duplicado:** `/en/blog/<slug>` y `/en/portfolio/<slug>` (texto español bajo chrome inglés) → `noindex, follow` y fuera del sitemap hasta implementar Strapi i18n | ✅ | `en/blog/[slug].astro`, `en/portfolio/[slug].astro`, `astro.config.mjs` |
+| Default `site` de `astro.config.mjs` → `soulmarket.es` (antes solo lo salvaba `ASTRO_SITE` del workflow; un build local generaba sitemap con `.com`) | ✅ | `astro.config.mjs` |
+| Schema global en `@graph`: `ProfessionalService` con `@id`, `logo`, `image`, `areaServed` (Gijón/Asturias/España), servicios de IA y vídeo; + nodo `WebSite` | ✅ | `Base.astro` |
+| Landing: schema `Service` con `Offer` por plan (precio mensual sin IVA) + `FAQPage`, derivados de los mismos arrays que pinta la página | ✅ | `mantenimiento-web-gijon.astro` |
+| OG por defecto en **JPG** (`/og/soulmarket.jpg`; WhatsApp/LinkedIn no siempre pintan WebP) + `og:image:width/height/alt` | ✅ | `Base.astro`, `public/og/` |
+| `robots` meta `max-image-preview:large, max-snippet:-1` en páginas indexables (previews grandes en Discover y fragmentos completos para buscadores con IA) | ✅ | `Base.astro` |
+| **`/llms.txt`** (llmstxt.org): resumen de la agencia + páginas clave + todos los artículos y proyectos, generado en build desde Strapi; enlazado con `<link rel="alternate" type="text/plain">` | ✅ | `src/pages/llms.txt.ts` |
+| `<link rel="sitemap">` en el head | ✅ | `Base.astro` |
+| Alta en Search Console / Bing Webmaster Tools (Bing alimenta a ChatGPT Search y Copilot) | ⬜ pendiente | — |
+| `sameAs` (perfiles sociales/Google Business Profile) en el schema de organización | ⬜ falta la lista de URLs | — |
+| Dirección/teléfono (`LocalBusiness` + NAP) | ⬜ pendiente de datos | — |
+
 ---
 
 ## Herramientas del proyecto

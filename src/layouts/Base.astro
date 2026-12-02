@@ -4,6 +4,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getLangFromUrl, useTranslations, withBase, translatePath, routes } from '../i18n/utils';
 
+// JPG y no WebP: WhatsApp/LinkedIn no siempre pintan previews WebP
+const DEFAULT_OG = '/og/soulmarket.jpg';
+
 interface Props {
   title: string;
   description: string;
@@ -15,7 +18,7 @@ interface Props {
   landing?: boolean;
 }
 
-const { title, description, image = '/og/soulmarket.webp', lang, type = 'website', noindex = false, landing = false } = Astro.props;
+const { title, description, image = DEFAULT_OG, lang, type = 'website', noindex = false, landing = false } = Astro.props;
 
 const resolvedLang = lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(resolvedLang);
@@ -37,15 +40,21 @@ const fullTitle = title.includes('Soulmarket') ? title : `${title} | Soulmarket`
 // en detalles de blog/portfolio (slugs distintos por idioma) se omiten.
 const stripBase = (p: string | null) =>
   p === null ? null : (isPreview && p.startsWith(basePrefix) ? p.slice(basePrefix.length) || '/' : p);
-const esPath = stripBase(translatePath(Astro.url.pathname, 'es'));
-const enPath = stripBase(translatePath(Astro.url.pathname, 'en'));
+const slash = (p: string | null) => (p === null || p.endsWith('/') ? p : `${p}/`);
+const esPath = slash(stripBase(translatePath(Astro.url.pathname, 'es')));
+const enPath = slash(stripBase(translatePath(Astro.url.pathname, 'en')));
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
+  '@graph': [{
   '@type': 'ProfessionalService',
+  '@id': `${siteUrl}/#org`,
   name: 'Soulmarket',
   url: siteUrl,
+  logo: `${siteUrl}/soulmarket.jpg`,
+  image: `${siteUrl}${DEFAULT_OG}`,
   email: 'hola@soulmarket.es',
+  areaServed: [{ '@type': 'City', name: 'Gijón' }, { '@type': 'AdministrativeArea', name: 'Asturias' }, { '@type': 'Country', name: 'España' }],
   description: resolvedLang === 'es'
     ? 'Diseño, desarrollo y mantenimiento web: alojamiento, seguridad, IA, marca, vídeo y marketing digital.'
     : 'Web design, development and maintenance: hosting, security, AI, branding, video and digital marketing.',
@@ -55,7 +64,15 @@ const schema = JSON.stringify({
     { '@type': 'Person', name: 'Sergio Guild', jobTitle: 'Audiovisual Direction' },
   ],
   knowsLanguage: ['es', 'en'],
-  serviceType: ['Web Design', 'Web Development', 'Web Hosting', 'Website Maintenance', 'Web Security', 'Graphic Design', 'Photography', 'Digital Marketing'],
+  serviceType: ['Web Design', 'Web Development', 'Web Hosting', 'Website Maintenance', 'Web Security', 'AI & Automation', 'Graphic Design', 'Photography', 'Video Production', 'Digital Marketing'],
+  }, {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: siteUrl,
+    name: 'Soulmarket',
+    inLanguage: ['es-ES', 'en-US'],
+    publisher: { '@id': `${siteUrl}/#org` },
+  }],
 });
 ---
 
@@ -70,12 +87,15 @@ const schema = JSON.stringify({
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {(noindex || isPreview) && <meta name="robots" content="noindex, nofollow" />}
+    {isPreview ? <meta name="robots" content="noindex, nofollow" /> : noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && !isPreview && <meta name="robots" content="max-image-preview:large, max-snippet:-1" />}
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    {image === DEFAULT_OG && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta property="og:image:alt" content={fullTitle} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Soulmarket" />
     <meta property="og:locale" content={resolvedLang === 'es' ? 'es_ES' : 'en_US'} />
@@ -93,6 +113,8 @@ const schema = JSON.stringify({
       </>
     )}
 
+    <link rel="alternate" type="text/plain" title="llms.txt" href={withBase('/llms.txt')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
 

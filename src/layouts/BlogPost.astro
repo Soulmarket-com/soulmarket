@@ -12,9 +12,13 @@ interface Props {
   imageAlt?: string;
   tags?: string[];
   lang?: 'es' | 'en';
+  // <h1> y headline del schema; `title` es el <title>/og (puede ser el seoTitle de Strapi)
+  headline?: string;
+  author?: string | null;
+  noindex?: boolean;
 }
 
-const { title, description, pubDate, updatedDate, image, imageAlt, tags = [], lang } = Astro.props;
+const { title, description, pubDate, updatedDate, image, imageAlt, tags = [], lang, headline = title, author, noindex = false } = Astro.props;
 const resolvedLang = lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(resolvedLang);
 const r = routes[resolvedLang];
@@ -25,23 +29,26 @@ function formatDate(date: Date) {
   }).format(date);
 }
 
-const siteUrl = 'https://soulmarket.com';
+const siteUrl = 'https://soulmarket.es';
 const articleSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: title,
+  headline,
   description,
+  mainEntityOfPage: new URL(Astro.url.pathname, siteUrl).href,
   inLanguage: resolvedLang === 'es' ? 'es-ES' : 'en-US',
   datePublished: pubDate.toISOString(),
   ...(updatedDate && { dateModified: updatedDate.toISOString() }),
   ...(image && { image: image.startsWith('http') ? image : new URL(image, siteUrl).href }),
-  author: { '@type': 'Organization', name: 'Soulmarket', url: siteUrl },
-  publisher: { '@type': 'Organization', name: 'Soulmarket', url: siteUrl },
-  keywords: tags.join(', '),
+  author: author && !/soulmarket/i.test(author)
+    ? { '@type': 'Person', name: author, worksFor: { '@id': `${siteUrl}/#org` } }
+    : { '@id': `${siteUrl}/#org` },
+  publisher: { '@id': `${siteUrl}/#org` },
+  ...(tags.length && { keywords: tags.join(', ') }),
 });
 ---
 
-<Base title={title} description={description} image={image} lang={resolvedLang} type="article">
+<Base title={title} description={description} image={image} lang={resolvedLang} type="article" noindex={noindex}>
   <script type="application/ld+json" set:html={articleSchema} />
   <article>
     <header class="hero-columns relative overflow-hidden pt-28 md:pt-32 pb-10 md:pb-14">
@@ -65,7 +72,7 @@ const articleSchema = JSON.stringify({
           ))}
         </div>
 
-        <h1 class="post-title text-ink mb-0">{title}</h1>
+        <h1 class="post-title text-ink mb-0">{headline}</h1>
         <p class="font-display italic text-muted text-lg md:text-xl mt-5 max-w-2xl">{description}</p>
       </div>
     </header>
@@ -74,7 +81,7 @@ const articleSchema = JSON.stringify({
       <div class="container-md mb-12 md:mb-16">
         <img
           src={withBase(image)}
-          alt={imageAlt || title}
+          alt={imageAlt || headline}
           width="1024"
           height="576"
           class="w-full aspect-video object-cover rounded-xl border border-border"

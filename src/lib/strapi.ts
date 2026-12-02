@@ -31,6 +31,7 @@ interface StrapiArticleRaw {
   seoTitle: string | null;
   seoDescription: string | null;
   publishedAt: string;
+  updatedAt: string;
   coverImage: StrapiMedia | null;
 }
 
@@ -63,6 +64,7 @@ export interface BlogEntry {
     tags: string[];
     draft: boolean;
     lang: 'es' | 'en';
+    author: string | null;
   };
   content: string;
   seoTitle: string | null;
@@ -111,11 +113,14 @@ function toBlogEntry(a: StrapiArticleRaw): BlogEntry {
       title: a.title,
       description: a.excerpt,
       pubDate: new Date(a.publishedAt),
+      // Solo si hubo edición real tras publicar (>1 día); si no, cada post diría "Actualizado"
+      updatedDate: Date.parse(a.updatedAt) - Date.parse(a.publishedAt) > 86_400_000 ? new Date(a.updatedAt) : undefined,
       image: absoluteMediaUrl(a.coverImage),
       imageAlt: a.coverImage?.alternativeText ?? '',
       tags: [],
       draft: false,
       lang: 'es',
+      author: a.author,
     },
     content: a.content,
     seoTitle: a.seoTitle,

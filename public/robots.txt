@@ -1,5 +1,9 @@
+# Rastreadores de buscadores y de IA (GPTBot, OAI-SearchBot, ChatGPT-User,
+# ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Google-Extended…)
+# bienvenidos: queremos aparecer y ser citados. Resumen para LLMs: /llms.txt
 User-agent: *
 Allow: /
 Disallow: /styleguide
+Disallow: /api/
 
-Sitemap: https://soulmarket.com/sitemap-index.xml
+Sitemap: https://soulmarket.es/sitemap-index.xml
