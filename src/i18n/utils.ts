@@ -43,6 +43,13 @@ export const routes = {
   },
 } as const;
 
+// Perfiles sociales: pie de página y `sameAs` del schema de organización (Base.astro)
+export const socialLinks = [
+  { name: 'Instagram', url: 'https://www.instagram.com/soulmarket.es/' },
+  { name: 'Facebook', url: 'https://www.facebook.com/soulmarket.es' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/soulmarket-es/' },
+] as const;
+
 export type Routes = typeof routes[Lang];
 
 // Devuelve la ruta equivalente en el otro idioma (con base incluida), o null

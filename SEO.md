@@ -92,7 +92,8 @@ fecha; al hacer cambios de SEO, documentarlos aquí.
 | **`/llms.txt`** (llmstxt.org): resumen de la agencia + páginas clave + todos los artículos y proyectos, generado en build desde Strapi; enlazado con `<link rel="alternate" type="text/plain">` | ✅ | `src/pages/llms.txt.ts` |
 | `<link rel="sitemap">` en el head | ✅ | `Base.astro` |
 | Alta en Search Console / Bing Webmaster Tools (Bing alimenta a ChatGPT Search y Copilot) | ⬜ pendiente | — |
-| `sameAs` (perfiles sociales/Google Business Profile) en el schema de organización | ⬜ falta la lista de URLs | — |
+| `sameAs` en el schema de organización (Instagram, Facebook, LinkedIn) + enlaces `rel="me"` en el pie, desde una única lista `socialLinks` | ✅ 2026-12-02 | `src/i18n/utils.ts`, `Base.astro`, `Footer.astro` |
+| Google Business Profile (y añadirlo a `socialLinks`) | ⬜ pendiente | — |
 | Dirección/teléfono (`LocalBusiness` + NAP) | ⬜ pendiente de datos | — |
 
 ---

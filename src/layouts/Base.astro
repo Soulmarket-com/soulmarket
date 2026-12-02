@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getLangFromUrl, useTranslations, withBase, translatePath, routes } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, withBase, translatePath, routes, socialLinks } from '../i18n/utils';
 
 // JPG y no WebP: WhatsApp/LinkedIn no siempre pintan previews WebP
 const DEFAULT_OG = '/og/soulmarket.jpg';
@@ -54,6 +54,7 @@ const schema = JSON.stringify({
   logo: `${siteUrl}/soulmarket.jpg`,
   image: `${siteUrl}${DEFAULT_OG}`,
   email: 'hola@soulmarket.es',
+  sameAs: socialLinks.map((s) => s.url),
   areaServed: [{ '@type': 'City', name: 'Gijón' }, { '@type': 'AdministrativeArea', name: 'Asturias' }, { '@type': 'Country', name: 'España' }],
   description: resolvedLang === 'es'
     ? 'Diseño, desarrollo y mantenimiento web: alojamiento, seguridad, IA, marca, vídeo y marketing digital.'
