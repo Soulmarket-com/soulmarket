@@ -93,6 +93,7 @@ Web profesional de agencia de dos personas: José Miguel Díaz (desarrollo/técn
   - Rutina (`trig_01XngPMopvsZiGEZUKcso2rb`): `30 7 * * 1,3,5` UTC (09:30 Europe/Madrid en verano, lunes/miércoles/viernes). Rota entre los 4 pilares evitando repetir el de la ejecución anterior; para repurposing-blog consulta los artículos ya publicados de `soulmarket-article` y evita reutilizar los mismos. Voz de marca leída directamente de `BRAND.md`/`brand-guide.md` (el repo va clonado como fuente de la rutina, sin duplicar contenido en el prompt).
   - **Analizada y descartada la skill `.claude/skills/competitive-ads-extractor`** para esta rutina: necesita navegar el Ad Library de Meta (SPA pesada en JS), y la rutina en la nube solo tiene Bash/WebSearch/WebFetch, sin navegador. Queda como posible tarea manual periódica aparte.
   - Primera ejecución supervisada (2026-07-30) verificada por API real: entrada única en borrador, pilar `repurposing-blog` reutilizando el artículo `cuanto-cuesta-una-pagina-web`, todos los campos rellenos y coherentes con la marca.
+  - **2026-12-02: rutina parada y sustituida (en diseño).** Los borradores se acumulaban sin imagen ni publicación. Nuevo diseño aprobado y **en pausa**: servicio propio en el VPS que genera post + imagen de marca, aprobación desde el móvil en Discord (`#instagram`) y publicación por la API de Instagram — `docs/superpowers/specs/2026-12-02-instagram-autopublish-design.md`.
 
 ## Estructura
 
