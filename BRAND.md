@@ -1,15 +1,16 @@
 # Manual de marca — Soulmarket
 
-> Documento vivo. Última actualización: 2026-12-01. Si algo aquí deja de ser cierto (cambia el tono, se añade un servicio, se rediseña la paleta), actualízalo — es la referencia que usamos nosotros y cualquier IA (Claude Design, Claude Code) para generar contenido on-brand.
+> Documento vivo. Última actualización: 2026-12-03. Si algo aquí deja de ser cierto (cambia el tono, se añade un servicio, se rediseña la paleta), actualízalo — es la referencia que usamos nosotros y cualquier IA (Claude Design, Claude Code) para generar contenido on-brand.
 
 ## 1. Quiénes somos
 
-Soulmarket es un equipo de dos personas en España:
+Soulmarket es un estudio digital de Gijón (Asturias) que lleva **José Miguel Díaz** (desarrollo, sistemas y marketing digital).
 
-- **José Miguel Díaz** — desarrollo, sistemas y marketing digital
-- **Sergio Guild** — dirección audiovisual
+Foto y vídeo: los hace **Sergio Guild** (dirección audiovisual). *Nota interna:* es colaborador externo. Factura a Soulmarket y Soulmarket factura al cliente. **Hacia fuera no se dice que es externo**: el audiovisual se presenta como un servicio de Soulmarket más.
 
-Servicios: diseño y desarrollo web (el buque insignia), alojamiento, mantenimiento y seguridad web, IA y automatización, branding y diseño gráfico, foto/vídeo y marketing digital. Prioridad de comunicación: **diseño, desarrollo, alojamiento, mantenimiento y seguridad** van siempre por delante del resto. Público objetivo: **autónomos y pequeñas empresas** que necesitan presencia digital y no tienen presupuesto ni paciencia para una agencia grande y lenta.
+Servicios: diseño y desarrollo web (el buque insignia), alojamiento, mantenimiento y seguridad web, marketing digital, IA y automatización, branding y diseño gráfico, y foto/vídeo (con colaborador). Prioridad de comunicación (2026-12-03): **web (diseño, desarrollo, alojamiento, mantenimiento y seguridad) y marketing digital** van siempre por delante del resto. Foto/vídeo queda en segundo plano.
+
+Público objetivo: **autónomos y pequeñas empresas** que necesitan presencia digital y no tienen presupuesto ni paciencia para una agencia grande y lenta. Público principal: **el pequeño comercio o negocio local que abre o está en su primer año, sin web**. Sus dudas son el precio y los plazos.
 
 ### Misión
 > Ayudar a marcas y negocios a construir una presencia digital sólida, con webs rápidas y un diseño que representa lo que de verdad hacen.
@@ -48,9 +49,11 @@ Frases reales del sitio que capturan el tono (úsalas como referencia de registr
 
 ## 3. Diferenciador
 
-**Equipo pequeño, trato directo.** No hay account managers ni departamentos — hablas con quien hace el trabajo, desde el primer día hasta la entrega. Es la razón por la que existe el precio ajustado (sin la estructura de una agencia grande) y la razón por la que el proceso es rápido (sin capas de aprobación internas).
+**Estudio pequeño, trato directo.** No hay account managers ni departamentos — hablas con quien hace el trabajo, desde el primer día hasta la entrega **y después**. Es la razón por la que existe el precio ajustado (sin la estructura de una agencia grande) y la razón por la que el proceso es rápido (sin capas de aprobación internas). Una web comercial está lista en **3–5 días desde la reunión de conceptualización y la entrega del material gráfico**: hay que escribirlo siempre así, nunca «en 3 días» a secas.
 
-Mensaje secundario: **todo bajo un mismo techo** — diseño, desarrollo, alojamiento y mantenimiento web, diseño gráfico, foto/vídeo y marketing digital con un único criterio y una sola persona de contacto, en vez de coordinar tres proveedores distintos.
+Mensaje secundario: **la web, y alguien que la cuida y la hace trabajar cada mes**. La misma persona la diseña, la mantiene y hace el marketing, con un único criterio y una sola persona de contacto, en vez de coordinar varios proveedores. Ojo: el trato directo por sí solo también lo ofrece un freelance. Lo que nos diferencia de él es esa continuidad (web + mantenimiento + marketing) y la preparación para la IA, así que van siempre juntos.
+
+**Valor añadido a destacar siempre que se hable de webs: navegación agéntica** (decidido 2026-12-02, hay demanda real). Todas las webs incluyen de serie **SEO, GEO y navegación agéntica**: preparadas para que las encuentren en Google y en los buscadores con IA, y para que los agentes de IA (ChatGPT, Gemini…) puedan pedir presupuesto, reservar o pedir cita en nombre de los clientes. Usar esa fórmula, nunca «SEO básico». Prueba real que se puede citar: soulmarket.es y la web de Tolén (llms.txt, datos estructurados, contenido legible por agentes).
 
 ## 4. Identidad visual
 
