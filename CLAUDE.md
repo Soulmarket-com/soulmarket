@@ -95,6 +95,22 @@ Web profesional de agencia de dos personas: José Miguel Díaz (desarrollo/técn
   - Primera ejecución supervisada (2026-07-30) verificada por API real: entrada única en borrador, pilar `repurposing-blog` reutilizando el artículo `cuanto-cuesta-una-pagina-web`, todos los campos rellenos y coherentes con la marca.
   - **2026-12-02: rutina parada y sustituida (en diseño).** Los borradores se acumulaban sin imagen ni publicación. Nuevo diseño aprobado y **en pausa**: servicio propio en el VPS que genera post + imagen de marca, aprobación desde el móvil en Discord (`#instagram`) y publicación por la API de Instagram — `docs/superpowers/specs/2026-12-02-instagram-autopublish-design.md`.
 
+## Redes sociales y perfiles (2026-12-02)
+
+Enlazados desde el pie y en `sameAs` vía `socialLinks` (`src/i18n/utils.ts`).
+
+- **Instagram** `@soulmarket.es`: profesional, vinculada a la página de Facebook; nombre «Soulmarket · Diseño web», categoría «Diseñador web», bio y enlace a la web, botón de WhatsApp. Sin publicaciones todavía. Se edita desde la web o desde Meta Business Suite (la app móvil no está instalada).
+- **Facebook** `facebook.com/soulmarket.es` (página «SoulMarket»; la marca se escribe «Soulmarket», pendiente de unificar). Horario L–J 9–17, V 9–14.
+- **LinkedIn** `linkedin.com/company/soulmarket-es` (id 147054412): logo, portada, descripción, especialidades y ubicación «Gijón, Asturias» sin dirección postal.
+- **Perfil de empresa de Google** (cuenta `soulmarketgijon@gmail.com`): negocio de área de servicio con la **dirección oculta** (8 municipios de Asturias), categorías, descripción, horario y servicios con precio ya puestos. Verificación por vídeo enviada el 2026-12-02 (Google tarda hasta 5 días).
+- **Nunca publicar una dirección postal**: la única es el domicilio de José Miguel. Solo «Gijón, Asturias» hasta tener oficina (pedido espacio a Gijón Impulsa).
+
+**Pendiente:**
+- Google: subir logo y portada (`google-logo-soulmarket.jpg` / `google-portada-soulmarket.jpg`, la misma `public/og/soulmarket.jpg`); tras verificarse, pedir reseñas, subir fotos reales y añadir la URL del perfil a `socialLinks`.
+- LinkedIn: José Miguel y Sergio, añadir Soulmarket como experiencia en sus perfiles.
+- Facebook: revisar/borrar el post de julio etiquetado «Contenido generado con IA».
+- Instagram: publicados el 2026-12-02 «Hola. Somos Soulmarket» y «Tu web, cuidada cada día (19 €/mes)». El post del **caso Tolén espera el permiso de Tolén** (imagen y texto en `~/Downloads/instagram-soulmarket/`). Fijar los tres en el perfil (solo se puede desde la app de Instagram). Publicado también el carrusel «¿Cuánto cuesta una web en 2026?». Programados en Instagram (13:00): 07 «Tu web la leen las IAs» (vie 4 dic), 05 «3 señales de mantenimiento» (mar 8 dic), 09 «Diseño web desde 800 €» (jue 10 dic), 06 «Un logo no es una marca» (lun 14 dic), 08 «WhatsApp Business» (jue 17 dic). Imágenes y textos en `~/Downloads/instagram-soulmarket/`. Los programados se ven y editan en https://www.instagram.com/scheduled_content/ (Meta Business Suite no los muestra).
+
 ## Estructura
 
 - `src/components/sections/` — secciones de página (Hero, Story, Services, …); reciben `lang` como prop

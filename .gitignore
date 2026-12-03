@@ -9,6 +9,8 @@ node_modules/
 # Astro cache
 .astro/
 
+Nuevas ideas
+
 # Env files
 .env
 .env.local

@@ -18,6 +18,8 @@ Manual completo con contexto y ejemplos: `BRAND.md` (raíz del repo). Este fiche
 
 Diferenciador a reforzar cuando aplique: equipo pequeño, trato directo (hablas con quien hace el trabajo, sin intermediarios), todo bajo un mismo techo (web + diseño + foto/vídeo + marketing).
 
+Valor añadido obligatorio al hablar de webs: **«SEO, GEO y navegación agéntica incluidos»** (agentes de IA que piden presupuesto, reservan o piden cita por los clientes). Nunca «SEO básico». Detalle en `BRAND.md` §3.
+
 ## Paleta (editorial cálida — un solo acento vivo)
 
 | Uso | Hex |
