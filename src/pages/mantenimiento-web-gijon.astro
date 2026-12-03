@@ -7,73 +7,80 @@ import ContactSection from '../components/sections/ContactSection.astro';
 import AnimatedButton from '../components/ui/AnimatedButton.astro';
 import HostingHeroArt from '../components/ui/HostingHeroArt.astro';
 
+// bullets: [etiqueta en negrita, texto]. Fuente del copy:
+// soulmarket-marketing/clientes/soulmarket/entregas/2026-12-03-landing-planes-alojamiento.md
 const plans = [
   {
-    name: 'Web Estática',
+    name: 'Alojamiento Básico',
     price: '19',
-    forWho: 'Para las webs que desarrollamos nosotros sin WordPress: rápidas y prácticamente imposibles de hackear.',
+    forWho: 'Webs estáticas hechas por Soulmarket. Rápidas y casi imposibles de hackear, porque no tienen plugins ni base de datos.',
+    intro: 'Lo que hacemos:',
     bullets: [
-      'Sin plugins ni base de datos que vigilar',
-      'Velocidad máxima servida desde CDN',
-      'Historial completo de versiones',
-      'SSL, monitorización 24/7 y DNS',
-      'Respuesta en 1 día laborable',
+      ['Sin parar (automático):', 'servimos tu web desde un servidor europeo con CDN, renovamos el certificado SSL y vigilamos que esté en línea las 24 horas. Si se cae, nos llega un aviso al momento.'],
+      ['En cada cambio:', 'guardamos una versión. Si algo sale mal, volvemos a la anterior en minutos.'],
+      ['Cuando hace falta:', 'nos ocupamos de la gestión técnica del dominio y de los DNS, y de los registros que hacen que tu correo no acabe en spam (SPF, DKIM y DMARC). Mantenemos la web al día cuando cambian los estándares de rendimiento y de los buscadores con IA.'],
+      ['Cada trimestre:', 'te mandamos por email la medición de tu web en PageSpeed de Google, con su puntuación de navegación agéntica.'],
+      ['Si algo falla:', 'te respondemos en 1 día laborable.'],
     ],
+    note: ['No incluye cambios de contenido.', 'Los hacemos a 50 €/h, en fracciones de 15 minutos (12,50 €).'],
   },
   {
-    name: 'Plan Esencial',
+    name: 'Alojamiento Esencial',
     price: '35',
-    forWho: 'Webs corporativas, portfolios o landing pages en WordPress que necesitan estabilidad sin cambios frecuentes.',
+    forWho: 'Webs estáticas que cambian de vez en cuando, y webs WordPress informativas.',
+    intro: 'Todo lo del Básico, y además:',
     bullets: [
-      'Alojamiento NVMe en Europa (RGPD)',
-      'SSL, firewall y monitorización 24/7',
-      'Copias diarias externas (15 días)',
-      'Actualizaciones mensuales',
-      'Gestión técnica de DNS',
-      'Respuesta en 1 día laborable',
+      ['15 minutos al mes de cambios de contenido:', 'textos, fotos, horarios o avisos. Los minutos son de cada mes y no se acumulan.'],
+      ['Si tu web es WordPress:', 'alojamiento en discos NVMe en Europa, firewall, copias diarias fuera del servidor (se guardan 15 días) y actualización mensual de WordPress, la plantilla y los plugins. Además de nuestros minutos, puedes editar tú lo que quieras.'],
     ],
   },
   {
-    name: 'Plan Profesional',
+    name: 'Alojamiento Profesional',
     price: '55',
     featured: true,
-    forWho: 'Pymes, negocios locales, clínicas y despachos cuya web es una herramienta activa de captación.',
+    forWho: 'Negocios cuya web les trae clientes: clínicas, despachos, servicios y comercios.',
+    intro: 'Todo lo del Esencial, y además:',
     bullets: [
-      'Todo lo del Plan Esencial',
-      'Actualizaciones semanales con revisión visual',
-      '30 min/mes de cambios de contenido',
-      'Copias diarias externas (30 días)',
-      'Caché avanzada e informe mensual',
-      'Respuesta en 8 h laborables',
+      ['30 minutos al mes de cambios de contenido.', ''],
+      ['Informe mensual:', 'estado de la seguridad, copias hechas y métricas de rendimiento.'],
+      ['Respuesta en 8 horas laborables', 'si algo falla.'],
+      ['Si tu web es WordPress:', 'actualizaciones cada semana con revisión visual después de cada una, firewall avanzado con antimalware, caché avanzada y copias diarias que se guardan 30 días.'],
     ],
   },
   {
-    name: 'Plan E-commerce',
+    name: 'Alojamiento E-commerce',
     price: '129',
-    forWho: 'Tiendas online (WooCommerce), plataformas de reservas o webs críticas donde cada minuto cuenta.',
+    forWho: 'Tiendas online (WooCommerce), webs de reservas y webs en las que cada minuto caída cuesta dinero.',
+    intro: 'Todo lo del Profesional, y además:',
     bullets: [
-      'Todo lo del Plan Profesional',
-      'Copias cada 6 horas (30 días)',
-      'Entorno de pruebas antes de actualizar',
-      '60 min/mes de cambios y mejoras',
-      'Alto rendimiento',
-      'Respuesta prioritaria en 4 h laborables',
+      ['60 minutos al mes', 'de cambios y mejoras.'],
+      ['Copias cada 6 horas', '(se guardan 30 días), para no perder pedidos ni reservas.'],
+      ['Entorno de pruebas:', 'probamos las actualizaciones importantes en una copia privada antes de tocar tu web, para que la compra no se rompa.'],
+      ['Servidor de alto rendimiento.', ''],
+      ['Respuesta prioritaria en 4 horas laborables.', ''],
     ],
   },
 ];
 
 const comparison: [string, string, string, string, string][] = [
-  ['Para qué webs', 'Hechas por Soulmarket', 'WordPress informativo', 'WordPress de captación', 'Tiendas y reservas'],
+  ['Para qué webs', 'Estática', 'Estática o WordPress', 'Estática o WordPress', 'Tiendas y reservas'],
   ['Alojamiento en Europa (RGPD)', 'CDN + servidor europeo', 'NVMe', 'NVMe', 'NVMe alto rendimiento'],
   ['Certificado SSL y HTTPS', 'Incluido', 'Incluido', 'Incluido', 'Incluido'],
   ['Monitorización automática 24/7', 'Incluida', 'Incluida', 'Incluida', 'Incluida'],
   ['Tiempo de respuesta', '1 día laborable', '1 día laborable', '8 h laborables', '4 h laborables (prioritario)'],
-  ['Copias de seguridad', 'Versionado completo', 'Diarias (15 días)', 'Diarias (30 días)', 'Cada 6 h (30 días)'],
-  ['Actualizaciones', 'No necesarias', 'Mensuales', 'Semanales + revisión', 'Semanales + pruebas'],
+  ['Copias de seguridad', 'Versionado completo', 'Estática: versionado · WP: diarias (15 días)', 'Estática: versionado · WP: diarias (30 días)', 'Cada 6 h (30 días)'],
+  ['Actualizaciones', 'No necesarias', 'Estática: no necesarias · WP: mensuales', 'Estática: no necesarias · WP: semanales + revisión', 'Semanales + pruebas'],
   ['Seguridad', 'Superficie mínima', 'Firewall básico', 'Firewall avanzado + anti-malware', 'Firewall avanzado + anti-malware'],
   ['Velocidad', 'Máxima (HTML estático)', 'Caché estándar', 'Caché avanzada', 'Alto rendimiento'],
-  ['Cambios de contenido', '—', '—', '30 min / mes', '60 min / mes'],
+  ['Cambios de contenido', '—', '15 min / mes', '30 min / mes', '60 min / mes'],
   ['Informe mensual', '—', '—', 'Incluido', 'Incluido'],
+  ['Medición trimestral en PageSpeed', 'Incluida', 'Incluida', 'Incluida', 'Incluida'],
+];
+
+const included = [
+  { title: 'Incluido en todos los planes', text: 'Alojamiento en la UE, SSL, monitorización 24/7, gestión técnica del dominio y los DNS (el registro del dominio va aparte: 15 €/año), registros del correo, copias o versiones, y responder si algo falla.' },
+  { title: 'Según tu plan', text: 'Minutos de cambios de contenido: textos, fotos, horarios, avisos, ajustes de diseño y también secciones o páginas nuevas, ajustadas al tiempo de tu plan.' },
+  { title: 'Fuera de tus minutos', text: 'Lo que pase de tus minutos se factura a 50 €/h, en fracciones de 15 minutos (12,50 €).' },
 ];
 
 const mail = [
@@ -83,6 +90,14 @@ const mail = [
 ];
 
 const faqs = [
+  {
+    q: '¿Por qué pagar 19 € al mes si hay hostings de 9 €?',
+    a: 'Con un hosting de 9 € tienes el espacio, pero nadie vigila tu web, renueva lo que caduca o te contesta si se cae. Con nosotros, el alojamiento es la parte barata: lo que pagas es que de eso nos ocupamos nosotros, en servidores europeos y con una persona que responde.',
+  },
+  {
+    q: '¿Qué cuenta como cambio de contenido?',
+    a: 'Todo lo que sea contenido de tu web: cambiar textos, fotos, horarios o precios, publicar un aviso, ajustar el diseño o añadir una sección o una página. Lo hacemos con los minutos de tu plan. Si no te llegan, lo que pase se factura a 50 €/h, en fracciones de 15 minutos, y te avisamos antes de empezar.',
+  },
   {
     q: '¿Hay compromiso de permanencia?',
     a: 'No. Facturamos de forma mensual (o anual con 1 mes de descuento) y puedes darte de baja cuando quieras avisando con 15 días de antelación.',
@@ -101,7 +116,7 @@ const faqs = [
   },
   {
     q: '¿Puedo traer mi web actual aunque no la hayáis hecho vosotros?',
-    a: 'Sí, en los planes WordPress. Antes de darla de alta hacemos una revisión inicial gratuita para detectar problemas de seguridad o plugins abandonados.',
+    a: 'Sí. Primero la revisamos gratis para ver cómo está montada. La migración se presupuesta según lo que encontremos: el número de páginas, los servicios que tenga y cómo esté hecha. Si es una web informativa, también te podemos proponer rehacerla en estática y pasar al Alojamiento Básico.',
   },
 ];
 
@@ -145,8 +160,8 @@ const heart =
 <Base
   landing
   lang="es"
-  title="Mantenimiento web en Gijón: alojamiento, seguridad y copias"
-  description="Planes de alojamiento y mantenimiento web en Gijón desde 19 €/mes: servidores en la UE (RGPD), SSL, copias diarias, actualizaciones y soporte con personas reales."
+  title="Alojamiento y mantenimiento web en Gijón, desde 19 €/mes | Soulmarket"
+  description="Planes de alojamiento web en Gijón desde 19 €/mes. Servidores en la UE, SSL, copias y monitorización, con las tareas de cada plan detalladas. Sin permanencia."
 >
   <script type="application/ld+json" set:html={landingSchema} />
   <!-- Hero -->
@@ -179,7 +194,11 @@ const heart =
   <section id="planes" class="py-16 md:py-24 border-t border-border" style="scroll-margin-top: 5rem">
     <div class="container-lg">
       <p class="section-caption">Planes</p>
-      <h2 class="section-title-small text-ink mb-12">Elige cuánto quieres olvidarte de tu web</h2>
+      <h2 class="section-title-small text-ink mb-4">Elige cuánto quieres olvidarte de tu web</h2>
+      <p class="section-descr max-w-2xl mb-12">
+        Alojar una web cuesta poco. Lo que pagas es que alguien la vigile, la mantenga al día y te responda cuando algo falla.
+        Aquí tienes todo lo que hacemos en cada plan.
+      </p>
 
       <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
         {plans.map((p, i) => (
@@ -201,16 +220,22 @@ const heart =
               <span class:list={['text-sm', p.featured ? 'text-paper/70' : 'text-muted']}>/ mes</span>
             </p>
             <p class:list={['mt-4 text-sm leading-relaxed', p.featured ? 'text-paper/80' : 'text-muted']}>{p.forWho}</p>
-            <ul class="mt-6 space-y-2.5 flex-1">
-              {p.bullets.map((b) => (
+            <p class="mt-6 text-sm font-semibold">{p.intro}</p>
+            <ul class="mt-3 space-y-2.5 flex-1">
+              {p.bullets.map(([label, text]) => (
                 <li class="flex items-start gap-2.5 text-sm leading-snug">
                   <svg class="w-3.5 h-3.5 mt-0.5 shrink-0" viewBox="0 0 100 100" aria-hidden="true">
                     <path d={heart} fill="var(--color-accent)" />
                   </svg>
-                  {b}
+                  <span><strong class="font-semibold">{label}</strong> {text}</span>
                 </li>
               ))}
             </ul>
+            {p.note && (
+              <p class:list={['mt-6 text-sm leading-snug', p.featured ? 'text-paper/80' : 'text-muted']}>
+                <strong class:list={['font-semibold', p.featured ? 'text-paper' : 'text-ink']}>{p.note[0]}</strong> {p.note[1]}
+              </p>
+            )}
             <a
               href="#contacto"
               data-plan={p.name}
@@ -222,7 +247,24 @@ const heart =
         ))}
       </div>
 
-      <p class="mt-6 text-sm text-muted">Precios sin IVA. Sin permanencia: baja con 15 días de aviso.</p>
+      <p class="mt-6 text-sm text-muted max-w-4xl">
+        Precios sin IVA. Los minutos de cambios son de cada mes y no se acumulan. Sin permanencia: baja con 15 días de aviso.
+        Si pagas el año, te regalamos un mes. La web y el dominio son tuyos: si te vas, te entregamos todo sin coste.
+        El registro del dominio va aparte: 15 €/año, que se cobran al contratar la web y después cada año.
+      </p>
+
+      <h3 class="font-display text-2xl font-semibold text-ink mt-20 mb-6">Lo técnico va incluido. El contenido, según tu plan.</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        {included.map((c) => (
+          <div class="rounded-xl bg-surface p-7">
+            <h4 class="font-semibold text-ink">{c.title}</h4>
+            <p class="mt-3 text-sm text-muted leading-relaxed">{c.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-muted">
+        La monitorización funciona las 24 horas. Las personas respondemos en horario laborable, en el tiempo de tu plan.
+      </p>
 
       <h3 class="font-display text-2xl font-semibold text-ink mt-20 mb-6">Comparativa completa</h3>
       <div class="overflow-x-auto rounded-xl border border-border">
