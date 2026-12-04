@@ -39,7 +39,7 @@ Ya que se monta el banner, se dan de alta también Analytics (GA4) y Search Cons
 - `privacidad.astro` / `en/privacy.astro` §8 dicen que no hay cookies de seguimiento.
 - `ContactSection.astro` ya llama a `fbq?.('track', 'Lead')` tras un envío correcto (hoy no hace nada).
 - `Base.astro` ya guarda los UTM en `sessionStorage` (técnico, no requiere consentimiento: no sale de la web salvo con el lead que la persona envía).
-- DNS de soulmarket.es en HestiaCP (OVH) → verificaciones por registro TXT vía SSH.
+- DNS de soulmarket.es en **Strato** (`rzone.de`), no en HestiaCP (corregido 2026-12-04) → verificaciones sin tocar DNS: archivo HTML (Search Console) y etiqueta meta (Meta).
 
 ### Meta
 - Porfolio empresarial **soulmarket.es** (ID 1877571283616551): 3 páginas, 4 personas, Instagram vinculado. **Sin cuenta publicitaria, sin conjunto de datos/píxel, sin dominio verificado.** Sin problemas de cuenta.
@@ -60,10 +60,10 @@ Se eligió la 1 (2026-12-04) por velocidad y peso; pasar a la 2 más tarde es ba
 ## Diseño
 
 ### Cuentas (las crea/acepta José Miguel; Claude guía y configura lo que no sea alta, pago ni aceptar condiciones)
-1. **Meta:** cuenta publicitaria dentro del porfolio soulmarket.es (moneda EUR, zona Europe/Madrid, facturación). Conjunto de datos (píxel) «soulmarket.es» en el mismo porfolio, asignado a la cuenta publicitaria. Verificar el dominio `soulmarket.es` en el porfolio (TXT en DNS).
+1. **Meta:** cuenta publicitaria dentro del porfolio soulmarket.es (moneda EUR, zona Europe/Madrid, facturación). Conjunto de datos (píxel) «soulmarket.es» en el mismo porfolio, asignado a la cuenta publicitaria. Verificar el dominio `soulmarket.es` en el porfolio (etiqueta meta `facebook-domain-verification` en `Base.astro`).
 2. **Google Ads:** cuenta nueva con `soulmarketgijon@gmail.com` (modo experto, sin crear campaña al darse de alta), EUR, Europe/Madrid. Acción de conversión «Lead formulario» (categoría *Enviar formulario de clientes potenciales*, valor fijo opcional) → da `AW-XXXXXXXXX` + etiqueta de conversión.
 3. **GA4:** cuenta «Soulmarket», propiedad «soulmarket.es» (Europe/Madrid, EUR), flujo web → `G-XXXXXXXXXX`. Retención de datos a 14 meses. `generate_lead` marcado como evento clave. Vincular con Google Ads.
-4. **Search Console:** propiedad de dominio `soulmarket.es` verificada por TXT en HestiaCP; enviar `sitemap-index.xml`. Dar acceso a la cuenta personal de José Miguel si la quiere.
+4. **Search Console:** propiedad de prefijo de URL `https://soulmarket.es/` verificada con el archivo `public/googlea551ff2039df2e24.html` (tras el deploy); enviar `sitemap-index.xml`. La propiedad de dominio (TXT en Strato) queda opcional. Dar acceso a la cuenta personal de José Miguel si la quiere.
 
 Los IDs resultantes (píxel, `G-`, `AW-` + etiqueta) son públicos (salen en el HTML): van en el código, no en secrets.
 

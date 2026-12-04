@@ -32,7 +32,7 @@ En el porfolio empresarial **soulmarket.es** (no en «SoulMarket», que está va
 - [ ] https://business.facebook.com/latest/settings/ad_accounts?business_id=1877571283616551 → **Añadir → Crear una cuenta publicitaria**.
 - [ ] Nombre `Soulmarket`, zona horaria **Europe/Madrid**, moneda **EUR**. Asignarte a ti (y a Sergio si quieres) con control total.
 - [ ] **Método de pago** de la cuenta publicitaria.
-- [ ] Avisar a Claude → él crea el píxel/conjunto de datos y verifica el dominio por DNS.
+- [ ] Avisar a Claude → él crea el píxel/conjunto de datos y verifica el dominio (con una etiqueta en la web, sin tocar DNS).
 
 ## 4. Al final
 
@@ -41,6 +41,8 @@ En el porfolio empresarial **soulmarket.es** (no en «SoulMarket», que está va
 - [ ] (Opcional) Instalar la extensión **Meta Pixel Helper** y **Tag Assistant** en Chrome para comprobar las etiquetas tú mismo.
 
 ## Para después (no bloquea)
+
+- (Opcional) El DNS del dominio está en **Strato**, no en el servidor. Si algún día quieres Search Console como «propiedad de dominio» (cubre www y http), hay que añadir un registro TXT en el panel de Strato.
 
 - Si se pidió tu acceso personal a Search Console, aceptar la invitación que llegará a tu correo.
 - Antes de lanzar anuncios: la política de privacidad tiene un `TODO` con razón social y NIF (sin dirección postal: solo «Gijón, Asturias»). Pásaselo a Claude para completarlo.
