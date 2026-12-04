@@ -3,10 +3,10 @@
 // y solo en producción. Los IDs son públicos (salen en el HTML): no son secretos.
 import type { Consent } from './consent';
 
-export const GA4_ID = '';
+export const GA4_ID = 'G-Y2K3356CGQ';
 export const ADS_ID = '';
 export const ADS_LEAD_LABEL = '';
-export const META_PIXEL_ID = '';
+export const META_PIXEL_ID = '1117977971055465';
 
 type Fn = (...args: unknown[]) => void;
 type W = Window & { dataLayer?: unknown[]; gtag?: Fn; fbq?: Fn & Record<string, unknown>; _fbq?: unknown };

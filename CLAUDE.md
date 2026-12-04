@@ -111,6 +111,16 @@ Enlazados desde el pie y en `sameAs` vía `socialLinks` (`src/i18n/utils.ts`).
 - Facebook: revisar/borrar el post de julio etiquetado «Contenido generado con IA».
 - Instagram: publicados el 2026-12-02 «Hola. Somos Soulmarket» y «Tu web, cuidada cada día (19 €/mes)». El post del **caso Tolén espera el permiso de Tolén** (imagen y texto en `~/Downloads/instagram-soulmarket/`). Fijar los tres en el perfil (solo se puede desde la app de Instagram). Publicado también el carrusel «¿Cuánto cuesta una web en 2026?». Programados en Instagram (13:00): 07 «Tu web la leen las IAs» (vie 4 dic), 05 «3 señales de mantenimiento» (mar 8 dic), 09 «Diseño web desde 800 €» (jue 10 dic), 06 «Un logo no es una marca» (lun 14 dic), 08 «WhatsApp Business» (jue 17 dic). Imágenes y textos en `~/Downloads/instagram-soulmarket/`. Los programados se ven y editan en https://www.instagram.com/scheduled_content/ (Meta Business Suite no los muestra).
 
+## Medición y campañas (2026-12-04)
+
+- **Regla:** nada de terceros sin consentimiento. Banner propio (`CookieBanner.astro`, `src/lib/consent.ts`); las etiquetas solo se cargan en `soulmarket.es` y tras aceptar (`src/lib/tracking.ts`). El lead del formulario dispara `generate_lead` (GA4), `Lead` (Meta) y la conversión de Ads. Comprobación: `node scripts/consent-check.mjs` con el dev server activo.
+- **GA4** `G-Y2K3356CGQ`: cuenta «Soulmarket» de `soulmarketgijon@gmail.com`, retención 14 meses.
+- **Meta**: píxel/conjunto de datos «soulmarket.es» `1117977971055465` y dominio `soulmarket.es` (verificación por metaetiqueta en `Base.astro`) en el porfolio empresarial soulmarket.es (1877571283616551). Sin API de conversiones.
+- **Google Ads** `817-363-4976` (`soulmarketgijon@gmail.com`): alta a medias, falta el método de pago (pendiente de la cuenta bancaria de empresa). Después: conversión «Lead formulario» → rellenar `ADS_ID`/`ADS_LEAD_LABEL` en `tracking.ts` y vincular Ads con GA4.
+- **Meta**: falta cuenta publicitaria + método de pago (mismo motivo).
+- Responsable del tratamiento en privacidad: José Miguel como autónomo (cambiar si se crea sociedad).
+- Plan: `docs/superpowers/plans/2026-12-04-medicion-campanas.md`.
+
 ## Estructura
 
 - `src/components/sections/` — secciones de página (Hero, Story, Services, …); reciben `lang` como prop
