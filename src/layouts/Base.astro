@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 import { getLangFromUrl, useTranslations, withBase, translatePath, routes, socialLinks } from '../i18n/utils';
 
 // JPG y no WebP: WhatsApp/LinkedIn no siempre pintan previews WebP
@@ -141,12 +142,17 @@ const schema = JSON.stringify({
       <footer class="bg-ink text-white/60">
         <div class="container-lg py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
           <p>&copy; {new Date().getFullYear()} Soulmarket · <a href="mailto:hola@soulmarket.es" class="hover:text-white transition-colors">hola@soulmarket.es</a></p>
-          <a href={routes[resolvedLang].privacy} class="hover:text-white transition-colors">{t('footer.privacy')}</a>
+          <div class="flex items-center gap-5">
+            <a href={routes[resolvedLang].privacy} class="hover:text-white transition-colors">{t('footer.privacy')}</a>
+            <button type="button" data-cookie-settings class="hover:text-white transition-colors">{t('footer.cookies')}</button>
+          </div>
         </div>
       </footer>
     ) : (
       <Footer lang={resolvedLang} />
     )}
+
+    <CookieBanner lang={resolvedLang} />
 
     <script>
       // Scroll-reveal: toggles `.is-visible` on any `.reveal` element once it

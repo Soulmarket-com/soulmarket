@@ -4,11 +4,11 @@
 import puppeteer from 'puppeteer-core';
 
 const BASE = 'http://localhost:4321';
-const OUT = '/tmp/claude-1000/-home-nutroteca-Proyectos-Soulmarket/fccc4a0f-8455-4245-919a-41b74d1a3a6b/scratchpad';
+const OUT = process.env.OUT ?? '/tmp';
 const pages = ['/', '/servicios', '/portfolio', '/contacto', '/sobre-mi', '/blog', '/en/', '/privacidad'];
 
 const browser = await puppeteer.launch({
-  executablePath: '/usr/bin/google-chrome',
+  executablePath: process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   headless: 'new',
   args: ['--no-sandbox', '--disable-gpu'],
 });

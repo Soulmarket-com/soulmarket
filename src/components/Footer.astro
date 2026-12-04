@@ -75,9 +75,14 @@ const icons: Record<string, string> = {
       <p class="text-xs text-white/60">
         &copy; {year} Soulmarket. {t('footer.rights')}
       </p>
-      <a href={r.privacy} class="text-xs text-white/60 hover:text-white transition-colors">
-        {t('footer.privacy')}
-      </a>
+      <div class="flex items-center gap-5">
+        <a href={r.privacy} class="text-xs text-white/60 hover:text-white transition-colors">
+          {t('footer.privacy')}
+        </a>
+        <button type="button" data-cookie-settings class="text-xs text-white/60 hover:text-white transition-colors">
+          {t('footer.cookies')}
+        </button>
+      </div>
     </div>
   </div>
 </footer>

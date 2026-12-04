@@ -1,0 +1,93 @@
+---
+// Banner de consentimiento de cookies (AEPD + Consent Mode v2 básico).
+// Primera capa: Aceptar / Rechazar con el mismo peso y Configurar.
+// Cualquier elemento con `data-cookie-settings` lo reabre para cambiar la decisión.
+import { useTranslations, routes } from '../i18n/utils';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const policyUrl = routes[lang].privacy;
+---
+
+<div
+  id="cookie-banner"
+  role="region"
+  aria-label={t('cookies.title')}
+  hidden
+  class="fixed bottom-0 left-0 right-0 z-[60] bg-ink text-paper shadow-[0_-8px_30px_rgba(0,0,0,0.25)]"
+>
+  <div class="container-lg py-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+    <p class="text-sm leading-relaxed text-paper/85 lg:flex-1">
+      {t('cookies.text')}{' '}
+      <a href={policyUrl} class="underline underline-offset-2 hover:text-white">{t('cookies.policy')}</a>
+    </p>
+
+    <div id="cookie-prefs" hidden class="space-y-3 lg:flex-1">
+      <label class="flex items-start gap-3 text-sm">
+        <input type="checkbox" name="consent-analytics" class="mt-0.5 w-4 h-4 shrink-0 accent-[var(--color-accent)]" />
+        <span><strong class="text-white">{t('cookies.analytics')}</strong> · <span class="text-paper/75">{t('cookies.analytics.desc')}</span></span>
+      </label>
+      <label class="flex items-start gap-3 text-sm">
+        <input type="checkbox" name="consent-ads" class="mt-0.5 w-4 h-4 shrink-0 accent-[var(--color-accent)]" />
+        <span><strong class="text-white">{t('cookies.ads')}</strong> · <span class="text-paper/75">{t('cookies.ads.desc')}</span></span>
+      </label>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <button type="button" data-consent="reject" class="btn-mod btn-small btn-white min-w-[9rem] justify-center">{t('cookies.reject')}</button>
+      <button type="button" data-consent="accept" class="btn-mod btn-small btn-white min-w-[9rem] justify-center">{t('cookies.accept')}</button>
+      <button type="button" data-consent="settings" class="text-xs font-semibold uppercase tracking-[0.06em] underline underline-offset-4 text-paper/85 hover:text-white">
+        {t('cookies.settings')}
+      </button>
+      <button type="button" data-consent="save" hidden class="btn-mod btn-small btn-primary">{t('cookies.save')}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { readConsent, saveConsent, makeConsent, type Consent } from '../lib/consent';
+
+  const banner = document.getElementById('cookie-banner')!;
+  const prefs = document.getElementById('cookie-prefs')!;
+  const analytics = banner.querySelector<HTMLInputElement>('[name="consent-analytics"]')!;
+  const ads = banner.querySelector<HTMLInputElement>('[name="consent-ads"]')!;
+  const btn = (k: string) => banner.querySelector<HTMLButtonElement>(`[data-consent="${k}"]`)!;
+
+  const showPrefs = (on: boolean) => {
+    prefs.hidden = !on;
+    btn('save').hidden = !on;
+    btn('settings').hidden = on;
+  };
+
+  const open = (withPrefs: boolean) => {
+    const c = readConsent();
+    analytics.checked = c?.analytics ?? false;
+    ads.checked = c?.ads ?? false;
+    showPrefs(withPrefs);
+    banner.hidden = false;
+  };
+
+  const decide = (c: Consent) => {
+    saveConsent(c);
+    banner.hidden = true;
+    window.dispatchEvent(new CustomEvent('sm:consent', { detail: c }));
+  };
+
+  btn('accept').addEventListener('click', () => decide(makeConsent(true, true)));
+  btn('reject').addEventListener('click', () => decide(makeConsent(false, false)));
+  btn('save').addEventListener('click', () => decide(makeConsent(analytics.checked, ads.checked)));
+  btn('settings').addEventListener('click', () => showPrefs(true));
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest?.('[data-cookie-settings]')) return;
+    e.preventDefault();
+    open(true);
+    analytics.focus();
+  });
+
+  if (!readConsent()) open(false);
+</script>
