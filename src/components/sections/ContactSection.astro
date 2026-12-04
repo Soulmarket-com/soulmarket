@@ -52,9 +52,14 @@ const r = routes[lang];
         </p>
       </div>
 
-      <!-- El fetch apunta a LEAD_ENDPOINT (public/api/lead.php → Odoo CRM + email de aviso). -->
+      <!-- El fetch apunta a LEAD_ENDPOINT (public/api/lead.php → Odoo CRM + email de aviso).
+           WebMCP declarativo (borrador W3C, prueba de origen en Chrome): toolname/tooldescription en el form y
+           toolparamdescription en cada campo con name. Sin toolautosubmit: el envío lo confirma la persona.
+           Cada campo con name necesita su descripción o la auditoría de Lighthouse falla. -->
       <form
         id="contact-form"
+        toolname="request_quote"
+        tooldescription="Send a quote request or question to Soulmarket, a web design, hosting and digital marketing agency in Gijón (Spain). The team replies by email or phone."
         class="reveal fadeInUp lg:pt-4"
         style="--reveal-delay:0.15s"
         data-lang={lang}
@@ -66,35 +71,36 @@ const r = routes[lang];
         <div class="grid sm:grid-cols-2 gap-x-8">
           <div class="field">
             <label for="name" class="field-label">{t('contact.name')}</label>
-            <input type="text" id="name" name="name" required autocomplete="name" class="field-input" />
+            <input type="text" id="name" name="name" required toolparamdescription="Full name of the person requesting the quote" autocomplete="name" class="field-input" />
           </div>
           <div class="field">
             <label for="phone" class="field-label">{t('contact.phone')}</label>
-            <input type="tel" id="phone" name="phone" required autocomplete="tel" class="field-input" />
+            <input type="tel" id="phone" name="phone" required toolparamdescription="Phone number of the person, 7 to 15 digits, optional + prefix" autocomplete="tel" class="field-input" />
           </div>
         </div>
         <div class="field">
           <label for="email" class="field-label">{t('contact.email')}</label>
-          <input type="email" id="email" name="email" required autocomplete="email" spellcheck="false" class="field-input" />
+          <input type="email" id="email" name="email" required toolparamdescription="Email address of the person" autocomplete="email" spellcheck="false" class="field-input" />
         </div>
         <div class="field">
           <label for="message" class="field-label">{t('contact.message')}</label>
-          <textarea id="message" name="message" rows="5" required placeholder={placeholder} class="field-input resize-none"></textarea>
+          <textarea id="message" name="message" rows="5" required toolparamdescription="What the person needs: type of project or service, business, timeline and any questions" placeholder={placeholder} class="field-input resize-none"></textarea>
         </div>
 
-        <!-- Honeypot anti-spam: invisible para personas, irresistible para bots -->
+        <!-- Honeypot anti-spam: invisible para personas, irresistible para bots. Sin name a propósito:
+             así no sale como parámetro WebMCP y un agente legítimo no lo rellena. Se lee por id. -->
         <div class="hp" aria-hidden="true">
           <label for="website">Website</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          <input type="text" id="website" tabindex="-1" autocomplete="off" />
         </div>
 
         <label class="mt-7 flex items-start gap-3 text-sm text-muted cursor-pointer">
-          <input type="checkbox" name="newsletter" class="mt-0.5 w-4 h-4 shrink-0 accent-[var(--color-accent)]" />
+          <input type="checkbox" name="newsletter" toolparamdescription="Check only if the person explicitly asked to receive the Soulmarket newsletter" class="mt-0.5 w-4 h-4 shrink-0 accent-[var(--color-accent)]" />
           <span>{t('contact.newsletter')}</span>
         </label>
 
         <label class="mt-4 flex items-start gap-3 text-sm text-muted cursor-pointer">
-          <input type="checkbox" name="privacy" required class="mt-0.5 w-4 h-4 shrink-0 accent-[var(--color-accent)]" />
+          <input type="checkbox" name="privacy" required toolparamdescription="Required. Check only if the person has read and accepted the privacy policy linked next to this checkbox" class="mt-0.5 w-4 h-4 shrink-0 accent-[var(--color-accent)]" />
           <span>
             {`${t('contact.privacy.label')} `}<a href={r.privacy} class="underline underline-offset-2 text-ink hover:text-accent transition-colors">{t('contact.privacy.link')}</a>
           </span>
@@ -295,6 +301,7 @@ const r = routes[lang];
     const feedback = form.querySelector<HTMLElement>('.form-feedback')!;
     const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const phoneInput = form.querySelector<HTMLInputElement>('#phone')!;
+    const honeypot = form.querySelector<HTMLInputElement>('#website')!;
     const idleLabel = btn.textContent;
     const pop = document.querySelector<HTMLElement>('.thumbs-pop');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -313,7 +320,7 @@ const r = routes[lang];
       const data = new FormData(form);
 
       // Si el honeypot viene relleno es un bot: fingir éxito y no enviar nada
-      if (String(data.get('website') ?? '').length > 0) {
+      if (honeypot.value.length > 0) {
         form.reset();
         return;
       }
@@ -343,7 +350,7 @@ const r = routes[lang];
             source: location.pathname,
             // UTM guardadas al aterrizar (Base.astro)
             ...JSON.parse(sessionStorage.getItem('sm-utm') ?? '{}'),
-            website: data.get('website'),
+            website: honeypot.value,
           }),
         });
         if (!res.ok) throw new Error(String(res.status));

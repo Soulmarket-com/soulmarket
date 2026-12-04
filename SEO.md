@@ -94,6 +94,7 @@ fecha; al hacer cambios de SEO, documentarlos aquí.
 | `<link rel="sitemap">` en el head | ✅ | `Base.astro` |
 | Alta en Search Console / Bing Webmaster Tools (Bing alimenta a ChatGPT Search y Copilot) | ✅ Search Console (2026-12-04); Bing pendiente | — |
 | `sameAs` en el schema de organización (Instagram, Facebook, LinkedIn) + enlaces `rel="me"` en el pie, desde una única lista `socialLinks` | ✅ 2026-12-02 | `src/i18n/utils.ts`, `Base.astro`, `Footer.astro` |
+| **WebMCP declarativo** en el formulario de contacto (`toolname="request_quote"`, `tooldescription` y `toolparamdescription` en cada campo con `name`; sin `toolautosubmit`, la persona confirma el envío). El honeypot pierde el `name` y se lee por id, para que los agentes no lo vean como parámetro. Objetivo: navegación agéntica 5/5 en PageSpeed (antes 3/3). WebMCP es borrador W3C en prueba de origen en Chrome (M149–M156) | ✅ 2026-12-04, pendiente de medir tras el deploy | `ContactSection.astro` |
 | Google Business Profile (y añadirlo a `socialLinks`) | ⬜ pendiente | — |
 | Dirección/teléfono (`LocalBusiness` + NAP) | ⬜ pendiente de datos | — |
 
