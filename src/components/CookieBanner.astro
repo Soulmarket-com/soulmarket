@@ -75,7 +75,6 @@ const policyUrl = routes[lang].cookies;
   const decide = (c: Consent) => {
     saveConsent(c);
     banner.hidden = true;
-    window.dispatchEvent(new CustomEvent('sm:consent', { detail: c }));
     applyConsent(c);
   };
 
