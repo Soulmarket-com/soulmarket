@@ -176,5 +176,15 @@ const schema = JSON.stringify({
       import { initScrollAnimations } from '../scripts/scroll-animations';
       initScrollAnimations();
     </script>
+
+    <script>
+      // UTM al aterrizar → sessionStorage, para que el formulario las mande aunque
+      // la persona navegue antes de escribirnos (ContactSection las lee).
+      const params = new URLSearchParams(location.search);
+      const utm = Object.fromEntries(
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].flatMap((k) => (params.get(k) ? [[k, params.get(k)]] : []))
+      );
+      if (Object.keys(utm).length) sessionStorage.setItem('sm-utm', JSON.stringify(utm));
+    </script>
   </body>
 </html>

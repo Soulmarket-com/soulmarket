@@ -10,6 +10,8 @@ export interface ServiceDetailItem {
   desc: string;
   bullets: string[];
   price: string;
+  // Enlace secundario bajo el precio (p. ej. a una landing)
+  link?: { text: string; href: string };
 }
 
 interface Props {
@@ -68,6 +70,9 @@ const artBg: Record<ServiceDetailItem['art'], string> = {
             <span class="font-display italic font-medium lowercase text-2xl md:text-3xl text-accent">{s.price}</span>
             <AnimatedButton href={r.contact} variant="border">{t('nav.cta')}</AnimatedButton>
           </div>
+          {s.link && (
+            <a href={s.link.href} class="mt-6 inline-block text-sm font-semibold text-accent underline underline-offset-4">{s.link.text} →</a>
+          )}
         </div>
       </div>
     </section>

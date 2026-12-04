@@ -19,6 +19,7 @@ Contacto: hola@soulmarket.es · formulario en ${site}/contacto/ (presupuesto sin
 
 ${line('/', 'Inicio', 'qué hacemos, proyectos destacados y últimos artículos')}
 ${line('/servicios/', 'Servicios y precios', 'catálogo completo de servicios con precios orientativos')}
+${line('/abrir-negocio-gijon/', 'Pack Apertura: web para abrir negocio en Gijón', 'web a medida, correo con dominio, dominio y ficha de Google desde 865 € + IVA, lista en 3–5 días; precios y preguntas frecuentes')}
 ${line('/mantenimiento-web-gijon/', 'Alojamiento y mantenimiento web', 'planes mensuales de hosting, seguridad, copias y soporte, con precios y preguntas frecuentes')}
 ${line('/portfolio/', 'Portfolio', 'proyectos realizados')}
 ${line('/blog/', 'Blog', 'guías sobre diseño web, precios, SEO y marketing digital')}

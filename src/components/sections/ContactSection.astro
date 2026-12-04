@@ -5,9 +5,14 @@ interface Props {
   lang: 'es' | 'en';
   // Embebida en otra página (landing): h2 en vez de h1, ancla #contacto
   embedded?: boolean;
+  // Textos propios de una landing; por defecto, los de ui.ts
+  italic?: string;
+  main?: string;
+  subtitle?: string;
+  placeholder?: string;
 }
 
-const { lang, embedded = false } = Astro.props;
+const { lang, embedded = false, italic, main, subtitle, placeholder } = Astro.props;
 const Heading = embedded ? 'h2' : 'h1';
 const t = useTranslations(lang);
 const r = routes[lang];
@@ -22,11 +27,11 @@ const r = routes[lang];
     <div class="grid lg:grid-cols-[1fr_1.1fr] gap-14 lg:gap-24 items-start">
       <div>
         <Heading class="reveal fadeInUp giant-heading text-ink mb-0">
-          <em class="block">{t('contact.giant.italic')}</em>
-          <span class="block">{t('contact.giant.main')}</span>
+          <em class="block">{italic ?? t('contact.giant.italic')}</em>
+          <span class="block">{main ?? t('contact.giant.main')}</span>
         </Heading>
         <p class="reveal fadeInUp section-descr max-w-md mt-7" style="--reveal-delay:0.1s">
-          {t('contact.subtitle')}
+          {subtitle ?? t('contact.subtitle')}
         </p>
 
         <div class="reveal fadeInUp mt-12" style="--reveal-delay:0.2s">
@@ -47,8 +52,7 @@ const r = routes[lang];
         </p>
       </div>
 
-      <!-- El fetch apunta a LEAD_ENDPOINT (proxy del VPS → Lead Capture de EspoCRM).
-           Hasta que el CRM esté vivo, el error remite al email directo. -->
+      <!-- El fetch apunta a LEAD_ENDPOINT (public/api/lead.php → Odoo CRM + email de aviso). -->
       <form
         id="contact-form"
         class="reveal fadeInUp lg:pt-4"
@@ -75,7 +79,7 @@ const r = routes[lang];
         </div>
         <div class="field">
           <label for="message" class="field-label">{t('contact.message')}</label>
-          <textarea id="message" name="message" rows="5" required class="field-input resize-none"></textarea>
+          <textarea id="message" name="message" rows="5" required placeholder={placeholder} class="field-input resize-none"></textarea>
         </div>
 
         <!-- Honeypot anti-spam: invisible para personas, irresistible para bots -->
@@ -335,6 +339,8 @@ const r = routes[lang];
             privacy: data.get('privacy') === 'on',
             lang: form.dataset.lang,
             source: location.pathname,
+            // UTM guardadas al aterrizar (Base.astro)
+            ...JSON.parse(sessionStorage.getItem('sm-utm') ?? '{}'),
             website: data.get('website'),
           }),
         });
@@ -342,6 +348,9 @@ const r = routes[lang];
         feedback.className = 'form-feedback is-ok';
         feedback.textContent = form.dataset.success ?? '';
         form.reset();
+        // Evento Lead del píxel de Meta. fbq solo existe si el píxel se cargó, y el
+        // píxel solo debe cargarse con consentimiento de cookies → hoy no hace nada.
+        (window as any).fbq?.('track', 'Lead');
         celebrate();
         feedback.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       } catch {

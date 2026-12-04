@@ -1,0 +1,264 @@
+---
+// Landing del Pack Apertura (anuncios de Meta + búsquedas «web para abrir negocio en Gijón").
+// Solo ES: los textos viven aquí y no en ui.ts; si se traduce, moverlos.
+// Fuente: soulmarket-marketing/clientes/soulmarket/entregas/2026-12-03-landing-pack-apertura.md
+import Base from '../layouts/Base.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import AnimatedButton from '../components/ui/AnimatedButton.astro';
+import { withBase } from '../i18n/utils';
+
+const CTA = 'Cuéntanos qué vas a abrir';
+const plansUrl = withBase('/mantenimiento-web-gijon');
+// Volver a medir justo antes de publicar y poner aquí la fecha de la captura guardada
+const PAGESPEED_DATE = '[FECHA DE LA CAPTURA GUARDADA]';
+
+// [concepto, qué es para ti, precio, precio tachado opcional]
+const included: [string, string, string, string?][] = [
+  ['Web a medida', 'Hecha para tu negocio, sin plantillas. Rápida en el móvil y lista para que te encuentren.', 'desde 800 €'],
+  ['SEO, GEO y navegación agéntica de serie', 'Preparada para salir en Google y en los buscadores con IA, y para que asistentes como ChatGPT o Gemini puedan pedirte cita o presupuesto en nombre de tus clientes.', 'incluido'],
+  ['Correo con tu dominio', 'tunombre@tunegocio.es, configurado para no acabar en spam (SPF, DKIM y DMARC).', '50 €'],
+  ['Dominio .es o .com', 'Registrado a tu nombre, el primer año.', '15 €'],
+  ['Ficha de Google', 'Alta y configuración de tu Perfil de empresa, para salir en Google y en Maps.', 'incluida', '75 €'],
+];
+
+const afterDelivery = [
+  ['Alojamiento Básico: 19 €/mes + IVA.', 'Servidor europeo, certificado SSL, vigilancia las 24 horas, una versión guardada en cada cambio y una persona que te responde en 1 día laborable si algo falla. Sin permanencia.'],
+  ['Correo: desde 3 €/buzón/mes + IVA', '(Zoho Mail). Si tu equipo usa Gmail u Outlook, Google Workspace o Microsoft 365 desde 9 €/buzón/mes.'],
+  ['Renovación del dominio: 15 €/año,', 'a partir del segundo año.'],
+];
+
+const reasons = [
+  { title: 'Rápida de verdad.', text: 'Hacemos las webs a mano, sin plantillas ni plugins. Nuestra propia web saca 100 en Rendimiento, Accesibilidad, Prácticas recomendadas y SEO en PageSpeed de Google, en móvil.', proof: true },
+  { title: 'Encontrable también por la IA.', text: 'Cada vez más gente pregunta a ChatGPT o a Gemini dónde ir. Tu web llega preparada para que la entiendan y para que puedan pedirte cita o presupuesto desde ahí.' },
+  { title: 'Alguien que te coge el teléfono.', text: 'Sin intermediarios: hablas con quien hace tu web, antes y después de entregarla. Y si un día quieres irte, te llevas tu web y tu dominio.' },
+];
+
+const steps = [
+  ['Reunión de conceptualización.', 'Hablamos de tu negocio, de a quién le vendes y de qué tiene que conseguir la web.'],
+  ['Nos mandas tu material:', 'logo, fotos y textos. ¿Aún no tienes logo? También lo hacemos (branding desde 400 € + IVA).'],
+  ['En 3–5 días tienes la web para revisar.', 'Ajustamos lo que haga falta y la publicamos con tu dominio, tu correo y tu ficha de Google ya funcionando.'],
+];
+
+const faqs = [
+  { q: 'He visto webs por 150 €. ¿Por qué esta cuesta más?', a: 'Porque incluye cosas distintas. Esta está hecha para tu negocio, no sobre una plantilla, viene preparada para Google y para los buscadores con IA, e incluye correo, dominio y ficha de Google. Y después hay alguien que la mantiene y te responde.' },
+  { q: '¿Cuándo empieza a contar el plazo?', a: 'Desde la reunión de conceptualización y la entrega de tu material gráfico (logo, fotos y textos). A partir de ahí, en 3–5 días tienes la web para revisar.' },
+  { q: 'No tengo logo ni fotos todavía. ¿Puedo empezar igual?', a: 'Sí. Podemos hacerte el logo y la identidad (desde 400 € + IVA), y también las fotos. Escríbenos y vemos qué tienes y qué falta.' },
+  { q: 'Ya tengo Instagram. ¿Para qué quiero una web?', a: 'Con Instagram solo cuesta que te encuentren cuando alguien busca en Google «[tu negocio] en Gijón» o le pregunta a ChatGPT dónde ir. Una web preparada para eso sí sale, y lleva a la gente a llamarte o a pedirte cita.' },
+  { q: '¿Qué pago después de la entrega?', a: 'El Alojamiento Básico, 19 €/mes + IVA; el correo, desde 3 €/buzón/mes + IVA; y la renovación del dominio, 15 €/año a partir del segundo año. Los cambios de contenido (textos, fotos, horarios) se hacen a 50 €/h + IVA, en fracciones de 15 minutos, y te avisamos antes de empezar. Si prefieres tener minutos de cambios cada mes, hay planes desde 35 €/mes.' },
+  { q: '¿Hay permanencia?', a: 'No. El alojamiento se paga mes a mes (o el año entero, con un mes de regalo) y te puedes dar de baja avisando con 15 días.' },
+  { q: '¿La web y el dominio son míos?', a: 'Sí. El dominio se registra a tu nombre y, si un día te vas, te entregamos la web completa sin coste.' },
+  { q: '¿Qué es eso de la navegación agéntica?', a: 'Que los asistentes de IA, como ChatGPT o Gemini, pueden leer tu web y hacer cosas en ella en nombre de tus clientes: pedir cita, reservar o pedir presupuesto. Tu web viene preparada para eso de serie.' },
+  { q: '¿Me ayudáis también a conseguir clientes cuando ya haya abierto?', a: 'Sí. El marketing digital (redes, Google, anuncios en Meta y Google, e informe mensual) va desde 350 €/mes + IVA, con 3 meses de permanencia mínima, porque las campañas necesitan unas semanas para ajustarse. La inversión en anuncios va aparte. No hace falta contratarlo para el Pack Apertura.' },
+];
+
+// Schema derivado de los mismos arrays que pinta la página (una sola fuente)
+const landingSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Pack Apertura',
+      serviceType: 'Web Design',
+      description: included.map(([name]) => name).join(', '),
+      provider: { '@id': 'https://soulmarket.es/#org' },
+      areaServed: [
+        { '@type': 'City', name: 'Gijón' },
+        { '@type': 'AdministrativeArea', name: 'Asturias' },
+      ],
+      offers: {
+        '@type': 'Offer',
+        name: 'Pack Apertura',
+        price: 865,
+        priceCurrency: 'EUR',
+        priceSpecification: { '@type': 'PriceSpecification', minPrice: 865, priceCurrency: 'EUR', valueAddedTaxIncluded: false },
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+});
+
+const heart =
+  'M50 32 C 44 16, 22 12, 14 26 C 6 40, 16 56, 30 68 C 38 75, 46 82, 50 88 C 54 81, 63 74, 71 66 C 84 54, 94 39, 85 26 C 76 13, 55 17, 50 32 Z';
+---
+
+<Base
+  landing
+  lang="es"
+  title="Web para abrir negocio en Gijón, desde 865 € | Soulmarket"
+  description="Web a medida, correo, dominio y ficha de Google para abrir con todo listo. 3–5 días desde que tenemos tu material. Desde 865 € + IVA. Gijón y Asturias."
+>
+  <script type="application/ld+json" set:html={landingSchema} />
+
+  <!-- Hero: el CTA tiene que verse sin scroll en móvil -->
+  <header class="hero-columns relative overflow-hidden pt-24 md:pt-36 pb-12 md:pb-16">
+    <div class="container-lg relative">
+      <p class="reveal fadeInUp section-caption">Pack Apertura · Gijón y Asturias</p>
+      <h1 class="reveal fadeInUp giant-heading text-ink mb-0 pr-20 sm:pr-32" style="--reveal-delay:0.05s">
+        <em>abre</em>
+        <span>con la web lista</span>
+      </h1>
+
+      <!-- Sello giratorio decorativo (mismo patrón que el Hero de inicio) -->
+      <div class="reveal fadeIn absolute right-3 top-0 w-20 h-20 sm:right-[4%] sm:w-28 sm:h-28 lg:w-36 lg:h-36" style="--reveal-delay:0.5s" aria-hidden="true">
+        <svg class="stamp-spin w-full h-full" viewBox="0 0 100 100">
+          <defs>
+            <path id="apertura-stamp" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" fill="none" />
+          </defs>
+          <path d={heart} transform="translate(38 38) scale(0.24)" fill="var(--color-accent)" />
+          <text fill="var(--color-ink)" font-size="8.4" letter-spacing="1.2" style="text-transform: uppercase;">
+            <textPath href="#apertura-stamp">abre con la web lista · 3–5 días ·</textPath>
+          </text>
+        </svg>
+      </div>
+
+      <p class="reveal fadeInUp section-descr max-w-2xl mt-6 md:mt-8" style="--reveal-delay:0.1s">
+        Web a medida, correo con tu dominio y ficha de Google, para que te encuentren desde el primer día.
+        Lista en 3–5 días desde que tenemos tu material.
+      </p>
+      <p class="reveal fadeInUp mt-4 text-ink" style="--reveal-delay:0.12s">
+        <span class="font-display italic font-medium text-2xl md:text-3xl text-accent">Desde 865 € + IVA</span>
+        <span class="block sm:inline text-sm text-muted sm:ml-2">· y desde la entrega, alojamiento y mantenimiento por 19 €/mes + IVA</span>
+      </p>
+      <div class="reveal fadeInUp mt-6 md:mt-10" style="--reveal-delay:0.15s">
+        <AnimatedButton href="#contacto" variant="grad" size="large">{CTA}</AnimatedButton>
+        <p class="mt-4 text-sm text-muted">Te respondemos en menos de 24 horas laborables. Hablas siempre con quien hace la web.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Problema -->
+  <section class="py-16 md:py-24 border-t border-border">
+    <div class="container-lg max-w-3xl">
+      <h2 class="section-title-small text-ink mb-6">La web siempre se queda para después</h2>
+      <p class="section-descr">
+        Entre la obra, el gestor, los proveedores y las licencias, la web acaba en la lista de «cuando abra».
+        Y es justo al abrir cuando más falta hace: es cuando la gente te busca en Google, en Maps o le pregunta a ChatGPT dónde ir, y no te encuentra.
+      </p>
+      <p class="mt-6 font-display italic text-2xl text-ink">
+        Tú ocúpate de abrir. La web, el correo y la ficha de Google los dejamos listos nosotros.
+      </p>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section class="py-16 md:py-24 border-t border-border">
+    <div class="container-lg">
+      <p class="section-caption">Qué incluye</p>
+      <h2 class="section-title-small text-ink mb-10">Qué incluye el Pack Apertura</h2>
+
+      <ul class="divide-y divide-border border-y border-border">
+        {included.map(([name, text, price, was]) => (
+          <li class="grid sm:grid-cols-[minmax(0,1fr)_auto] gap-x-8 gap-y-2 py-6">
+            <div class="flex items-start gap-3">
+              <svg class="w-4 h-4 mt-1.5 shrink-0" viewBox="0 0 100 100" aria-hidden="true"><path d={heart} fill="var(--color-accent)" /></svg>
+              <div>
+                <h3 class="font-display text-xl font-semibold text-ink">{name}</h3>
+                <p class="mt-1 text-muted leading-relaxed max-w-2xl">{text}</p>
+              </div>
+            </div>
+            <p class="pl-7 sm:pl-0 sm:text-right font-semibold text-ink whitespace-nowrap">
+              {was && <s class="text-muted font-normal mr-2">{was}</s>}{price}
+            </p>
+          </li>
+        ))}
+        <li class="flex flex-wrap items-baseline justify-between gap-4 py-6">
+          <span class="font-display text-2xl font-semibold text-ink">Total</span>
+          <span class="font-display italic font-medium text-3xl md:text-4xl text-accent">desde 865 € + IVA</span>
+        </li>
+      </ul>
+
+      <!-- [DATO PENDIENTE] qué hace que la web pase de «desde 800 €» (páginas, idiomas, reservas, tienda…): va aquí, en una línea -->
+
+      <div class="mt-12 rounded-xl bg-surface p-7 md:p-10">
+        <h3 class="font-display text-2xl font-semibold text-ink">Desde la entrega</h3>
+        <ul class="mt-5 space-y-3 text-muted leading-relaxed max-w-3xl">
+          {afterDelivery.map(([label, text]) => (
+            <li><strong class="font-semibold text-ink">{label}</strong> {text}</li>
+          ))}
+        </ul>
+        <a href={plansUrl} class="mt-5 inline-block text-sm font-semibold text-accent underline underline-offset-4">Ver qué incluye cada plan →</a>
+      </div>
+
+      <p class="mt-8 font-display italic text-xl text-ink">Todos los precios están aquí, no detrás de un formulario.</p>
+    </div>
+  </section>
+
+  <!-- Por qué así -->
+  <section class="section-gap bg-ink light-content">
+    <div class="container-lg">
+      <h2 class="section-title-small text-white mb-12">Rápida, encontrable y con alguien detrás</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        {reasons.map((r) => (
+          <div class="rounded-xl border border-white/15 p-7">
+            <h3 class="font-display text-xl font-semibold text-white">{r.title}</h3>
+            <p class="mt-3 text-white/75 leading-relaxed">{r.text}</p>
+            {r.proof && (
+              <>
+                <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fsoulmarket.es" target="_blank" rel="noopener" class="mt-4 inline-block text-sm font-semibold text-white underline underline-offset-4">Compruébalo tú →</a>
+                <p class="mt-3 text-xs italic text-white/55">Medición del {PAGESPEED_DATE}. Es una medición de laboratorio.</p>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="py-16 md:py-24">
+    <div class="container-lg">
+      <h2 class="section-title-small text-ink mb-10">De la primera charla a la web publicada</h2>
+      <ol class="grid md:grid-cols-3 gap-8">
+        {steps.map(([title, text], i) => (
+          <li>
+            <span class="font-display italic text-5xl text-accent" aria-hidden="true">{i + 1}</span>
+            <p class="mt-3 text-ink leading-relaxed"><strong class="font-semibold">{title}</strong> <span class="text-muted">{text}</span></p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-10 text-sm text-muted max-w-3xl">
+        Los 3–5 días cuentan desde la reunión y la entrega de tu material. Si abres en una fecha concreta, dínosla al escribirnos y la planificamos contigo.
+      </p>
+      <div class="mt-8">
+        <AnimatedButton href="#contacto" variant="grad" size="large">{CTA}</AnimatedButton>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 md:py-24 border-t border-border">
+    <div class="container-lg max-w-3xl">
+      <p class="section-caption">Preguntas frecuentes</p>
+      <h2 class="section-title-small text-ink mb-10">Lo que nos preguntan antes de empezar</h2>
+      <div class="divide-y divide-border border-y border-border">
+        {faqs.map((f) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-ink">
+              {f.q}
+              <span class="text-accent text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-muted leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="border-t border-border">
+    <ContactSection
+      lang="es"
+      embedded
+      italic="cuéntanos qué"
+      main="vas a abrir"
+      subtitle="Qué negocio es, dónde y cuándo abres. Te respondemos en menos de 24 horas laborables con los siguientes pasos."
+      placeholder="Ej.: abro una cafetería en La Calzada en febrero y no tengo web."
+    />
+  </div>
+</Base>

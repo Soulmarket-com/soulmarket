@@ -26,6 +26,13 @@ $phone      = trim((string)($body['phone']      ?? ''));
 $message    = trim((string)($body['message']    ?? ''));
 $source     = trim((string)($body['source']     ?? ''));
 $newsletter = (bool)($body['newsletter'] ?? false);
+// UTM de la campaña (anuncios): texto corto, sin saltos de línea
+$utm = [];
+foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as $k) {
+    $v = mb_substr(preg_replace('/[\r\n]+/', ' ', trim((string)($body[$k] ?? ''))), 0, 100);
+    if ($v !== '') $utm[$k] = $v;
+}
+$origin = $utm ? implode(' · ', array_map(fn($k, $v) => "$k=$v", array_keys($utm), $utm)) : '';
 $privacy    = (bool)($body['privacy'] ?? false);
 $lang       = in_array($body['lang'] ?? '', ['es', 'en']) ? $body['lang'] : 'es';
 
@@ -57,7 +64,7 @@ function notify_lead(array $config, array $lead, ?string $odoo_link): void
     if (empty($config['notify_email'])) return;
     $clean = fn(string $v) => str_replace(["\r", "\n"], ' ', $v);
     $body = "Nombre: {$lead['name']}\nEmail: {$lead['email']}\nTeléfono: {$lead['phone']}\n"
-          . "Página: {$lead['source']}\nNewsletter: " . ($lead['newsletter'] ? 'sí' : 'no') . "\n\n"
+          . "Página: {$lead['source']}\n" . ($lead['origin'] ? "Origen: {$lead['origin']}\n" : '') . "Newsletter: " . ($lead['newsletter'] ? 'sí' : 'no') . "\n\n"
           . $lead['message'] . "\n\n---\n"
           . ($odoo_link ? "Odoo: $odoo_link" : "⚠️ NO se pudo guardar en Odoo: este correo es la única copia del lead.");
     mail(
@@ -70,7 +77,7 @@ function notify_lead(array $config, array $lead, ?string $odoo_link): void
     );
 }
 
-$lead = compact('name', 'email', 'phone', 'message', 'source', 'newsletter');
+$lead = compact('name', 'email', 'phone', 'message', 'source', 'origin', 'newsletter');
 
 function odoo_rpc(string $base_url, string $service, string $method, array $args): mixed
 {
@@ -113,8 +120,27 @@ if ($source) $lead_name .= ' [' . $source . ']';
 
 $privacy_url = $lang === 'en' ? 'https://soulmarket.es/en/privacy' : 'https://soulmarket.es/privacidad';
 $description = $message;
+if ($origin) $description .= "\n\n[Origen: $origin]";
 if ($newsletter) $description .= "\n\n[Newsletter: sí]";
 $description .= "\n\n---\nAceptó la política de privacidad ($privacy_url) el " . gmdate('c') . '.';
+
+// UTM → campos nativos de Odoo (Origen/Medio/Campaña) para poder agrupar y filtrar
+// leads en el CRM. Busca por nombre y crea si no existe. Best-effort: si falla, el
+// dato sigue en la descripción.
+function utm_id(array $config, int $uid, string $model, string $name): int|false
+{
+    $rpc = fn(string $method, array $args) => odoo_rpc($config['url'], 'object', 'execute_kw',
+        [$config['db'], $uid, $config['password'], $model, $method, $args]);
+    $found = $rpc('search', [[['name', '=', $name]], 0, 1]);
+    if ($found) return $found[0];
+    // utm.campaign exige además `title` (nombre visible)
+    $vals = $model === 'utm.campaign' ? ['name' => $name, 'title' => $name] : ['name' => $name];
+    return $rpc('create', [$vals]) ?: false;
+}
+$utm_fields = [];
+foreach (['source_id' => ['utm.source', 'utm_source'], 'medium_id' => ['utm.medium', 'utm_medium'], 'campaign_id' => ['utm.campaign', 'utm_campaign']] as $field => [$model, $k]) {
+    if (isset($utm[$k]) && ($id = utm_id($config, $uid, $model, $utm[$k]))) $utm_fields[$field] = $id;
+}
 
 $lead_id = odoo_rpc(
     $config['url'], 'object', 'execute_kw',
@@ -127,7 +153,7 @@ $lead_id = odoo_rpc(
         'company_id'   => $config['company_id'],
         'team_id'      => 1,
         'user_id'      => false,
-    ]]]
+    ] + $utm_fields]]
 );
 
 if (!$lead_id) {

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ServicesDetail from '../components/sections/ServicesDetail.astro';
 import type { ServiceDetailItem } from '../components/sections/ServicesDetail.astro';
 import CtaBanner from '../components/sections/CtaBanner.astro';
-import { useTranslations } from '../i18n/utils';
+import { useTranslations, withBase } from '../i18n/utils';
 
 const lang = 'es';
 const t = useTranslations(lang);
@@ -23,6 +23,7 @@ const services: ServiceDetailItem[] = [
       'Administración de bases de datos',
     ],
     price: 'Desde 800 €',
+    link: { text: '¿Vas a abrir negocio? Mira el Pack Apertura', href: withBase('/abrir-negocio-gijon') },
   },
   {
     id: 'care',
