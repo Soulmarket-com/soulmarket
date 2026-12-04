@@ -50,6 +50,7 @@ const policyUrl = routes[lang].privacy;
 
 <script>
   import { readConsent, saveConsent, makeConsent, type Consent } from '../lib/consent';
+  import { applyConsent } from '../lib/tracking';
 
   const banner = document.getElementById('cookie-banner')!;
   const prefs = document.getElementById('cookie-prefs')!;
@@ -75,6 +76,7 @@ const policyUrl = routes[lang].privacy;
     saveConsent(c);
     banner.hidden = true;
     window.dispatchEvent(new CustomEvent('sm:consent', { detail: c }));
+    applyConsent(c);
   };
 
   btn('accept').addEventListener('click', () => decide(makeConsent(true, true)));
@@ -89,5 +91,7 @@ const policyUrl = routes[lang].privacy;
     analytics.focus();
   });
 
-  if (!readConsent()) open(false);
+  const saved = readConsent();
+  if (saved) applyConsent(saved);
+  else open(false);
 </script>

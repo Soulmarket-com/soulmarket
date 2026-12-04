@@ -280,6 +280,8 @@ const r = routes[lang];
 </style>
 
 <script>
+  import { trackLead } from '../../lib/tracking';
+
   const LEAD_ENDPOINT = '/api/lead.php';
 
   function isValidPhone(value: string): boolean {
@@ -348,9 +350,8 @@ const r = routes[lang];
         feedback.className = 'form-feedback is-ok';
         feedback.textContent = form.dataset.success ?? '';
         form.reset();
-        // Evento Lead del píxel de Meta. fbq solo existe si el píxel se cargó, y el
-        // píxel solo debe cargarse con consentimiento de cookies → hoy no hace nada.
-        (window as any).fbq?.('track', 'Lead');
+        // Conversión en Meta/Google Ads/GA4, solo si hubo consentimiento (src/lib/tracking.ts)
+        trackLead();
         celebrate();
         feedback.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       } catch {
