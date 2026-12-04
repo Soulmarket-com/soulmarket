@@ -62,6 +62,7 @@ fecha; al hacer cambios de SEO, documentarlos aquí.
 | Contraste AA: texto pequeño con acento pasa de coral #e8542f (3.4:1) a coral oscuro #c43d1d (4.83:1); botones coral con texto tinta (4.88:1, antes blanco 3.66:1); footer legal a white/60 | ✅ 2026-07-07 | `global.css` (`.text-accent`, `.section-caption`, `.btn-mod`) |
 | Foco/teclado: trampa de foco en el menú overlay (foco al abrir, Tab circular, Esc restaura al botón), `overscroll-behavior: contain` | ✅ 2026-07-07 | `Header.astro` + `global.css` |
 | Jerarquía de encabezados sin saltos (footer h3→h2); marquee de contacto con enlace-overlay `sr-only` (nombre accesible limpio) | ✅ 2026-07-07 | `Footer.astro`, `CtaBanner.astro` |
+| Caché de 1 año (`immutable`) para `/_astro/*` (ficheros con hash). nginx ya cacheaba css/js, pero las fuentes woff2 llegaban sin `Cache-Control` (Lighthouse: 175 KiB). Regla en Apache, detrás del proxy nginx | ✅ 2026-12-04 | `public/_astro/.htaccess` |
 
 ### Contenido
 

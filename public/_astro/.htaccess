@@ -1,0 +1,5 @@
+# Ficheros con hash en el nombre (Astro): no cambian nunca, caché de 1 año.
+# nginx ya cachea css/js; las fuentes woff2 llegaban sin Cache-Control (Lighthouse, 2026-12-04).
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
