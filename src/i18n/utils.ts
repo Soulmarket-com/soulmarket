@@ -31,6 +31,7 @@ export const routes = {
     about: withBase('/sobre-mi'),
     contact: withBase('/contacto'),
     privacy: withBase('/privacidad'),
+    cookies: withBase('/cookies'),
   },
   en: {
     home: withBase('/en/'),
@@ -40,6 +41,7 @@ export const routes = {
     about: withBase('/en/about'),
     contact: withBase('/en/contact'),
     privacy: withBase('/en/privacy'),
+    cookies: withBase('/en/cookies'),
   },
 } as const;
 

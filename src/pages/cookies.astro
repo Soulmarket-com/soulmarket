@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes } from '../i18n/utils';
+
+const lang = 'es';
+const r = routes[lang];
+const updated = '4 de diciembre de 2026';
+---
+
+<Base
+  title="Política de cookies"
+  description="Qué cookies usa soulmarket.es, para qué sirven, cuánto duran y cómo aceptarlas, rechazarlas o cambiar tu decisión."
+  lang={lang}
+>
+  <header class="hero-columns relative overflow-hidden pt-28 md:pt-36 pb-8 md:pb-12">
+    <div class="container-lg relative">
+      <h1 class="reveal fadeInUp giant-heading text-ink mb-0">
+        <em class="block">política de</em>
+        <span class="block">cookies</span>
+      </h1>
+      <p class="reveal fadeInUp text-xs font-semibold uppercase tracking-[0.2em] text-muted mt-6" style="--reveal-delay:0.1s">
+        Última actualización: {updated}
+      </p>
+    </div>
+  </header>
+
+  <section class="container-sm pb-20 md:pb-28 prose-content">
+    <h2>1. Qué son las cookies</h2>
+    <p>
+      Las cookies son pequeños archivos que una web guarda en tu navegador. Algunas son técnicas y
+      necesarias para que la web funcione; otras sirven para medir las visitas o la publicidad y solo
+      se activan si las aceptas.
+    </p>
+
+    <h2>2. Qué cookies usamos</h2>
+    <p>
+      Las cookies de analítica y de publicidad <strong>no se instalan hasta que las aceptas</strong> en
+      el aviso de cookies. Si las rechazas, no se carga ningún servicio de Google ni de Meta.
+    </p>
+    <div class="overflow-x-auto mb-6">
+      <table class="w-full min-w-[42rem] text-sm text-gray-1">
+        <thead><tr><th class="text-left font-semibold text-ink py-2 pr-4">Nombre</th><th class="text-left font-semibold text-ink py-2 pr-4">Proveedor</th><th class="text-left font-semibold text-ink py-2 pr-4">Finalidad</th><th class="text-left font-semibold text-ink py-2 pr-4">Duración</th><th class="text-left font-semibold text-ink py-2 pr-4">Tipo</th></tr></thead>
+        <tbody>
+          <tr class="border-t border-ink/10 align-top"><td class="py-2 pr-4"><code>sm-consent</code></td><td class="py-2 pr-4">Soulmarket</td><td class="py-2 pr-4">Guarda tu decisión sobre cookies.</td><td class="py-2 pr-4">12 meses</td><td class="py-2 pr-4">Técnica (almacenamiento local)</td></tr>
+          <tr class="border-t border-ink/10 align-top"><td class="py-2 pr-4"><code>sm-utm</code></td><td class="py-2 pr-4">Soulmarket</td><td class="py-2 pr-4">Recuerda de qué campaña llegaste para saber de dónde viene tu consulta si nos escribes.</td><td class="py-2 pr-4">Hasta cerrar la pestaña</td><td class="py-2 pr-4">Técnica (almacenamiento de sesión)</td></tr>
+          <tr class="border-t border-ink/10 align-top"><td class="py-2 pr-4"><code>_ga, _ga_*</code></td><td class="py-2 pr-4">Google (Analytics)</td><td class="py-2 pr-4">Distinguir visitantes y medir cuántas personas visitan la web y qué páginas leen.</td><td class="py-2 pr-4">2 años</td><td class="py-2 pr-4">Analítica</td></tr>
+          <tr class="border-t border-ink/10 align-top"><td class="py-2 pr-4"><code>_gcl_au</code></td><td class="py-2 pr-4">Google (Ads)</td><td class="py-2 pr-4">Saber si una visita o un contacto viene de un anuncio de Google.</td><td class="py-2 pr-4">90 días</td><td class="py-2 pr-4">Publicidad</td></tr>
+          <tr class="border-t border-ink/10 align-top"><td class="py-2 pr-4"><code>_fbp</code></td><td class="py-2 pr-4">Meta (Facebook e Instagram)</td><td class="py-2 pr-4">Saber si una visita o un contacto viene de un anuncio de Meta y mostrar anuncios a quien ya nos visitó.</td><td class="py-2 pr-4">90 días</td><td class="py-2 pr-4">Publicidad</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Cómo aceptar, rechazar o cambiar tu decisión</h2>
+    <p>
+      Puedes cambiar tu decisión en cualquier momento desde el enlace «Configurar cookies» del pie de
+      página o <button type="button" data-cookie-settings class="underline underline-offset-2 text-ink hover:text-accent">desde aquí</button>.
+      Si retiras el consentimiento, borramos las cookies de analítica o publicidad que se hubieran
+      instalado. También puedes bloquearlas o borrarlas desde la configuración de tu navegador.
+    </p>
+
+    <h2>4. Transferencias internacionales</h2>
+    <p>
+      Google y Meta pueden tratar estos datos en Estados Unidos. Ambas empresas están adheridas al
+      Marco de Privacidad de Datos UE-EE. UU., que la Comisión Europea considera que ofrece un nivel de
+      protección adecuado.
+    </p>
+
+    <h2>5. Más información</h2>
+    <p>
+      Para saber cómo tratamos tus datos personales, consulta la <a href={r.privacy}>política de privacidad</a>.
+      Si tienes dudas, escríbenos a <a href="mailto:hola@soulmarket.es">hola@soulmarket.es</a>.
+    </p>
+  </section>
+</Base>
