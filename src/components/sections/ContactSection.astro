@@ -87,11 +87,12 @@ const r = routes[lang];
           <textarea id="message" name="message" rows="5" required toolparamdescription="What the person needs: type of project or service, business, timeline and any questions" placeholder={placeholder} class="field-input resize-none"></textarea>
         </div>
 
-        <!-- Honeypot anti-spam: invisible para personas, irresistible para bots. Sin name a propósito:
-             así no sale como parámetro WebMCP y un agente legítimo no lo rellena. Se lee por id. -->
+        <!-- Honeypot anti-spam: invisible para personas, irresistible para bots. Sin name y con form="hp-none"
+             (id inexistente): no pertenece al formulario, así que WebMCP no lo expone ni lo marca como inválido
+             (Lighthouse avisaba de «falta name»). Se lee por id. -->
         <div class="hp" aria-hidden="true">
           <label for="website">Website</label>
-          <input type="text" id="website" tabindex="-1" autocomplete="off" />
+          <input type="text" id="website" form="hp-none" tabindex="-1" autocomplete="off" />
         </div>
 
         <label class="mt-7 flex items-start gap-3 text-sm text-muted cursor-pointer">
