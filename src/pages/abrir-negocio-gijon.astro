@@ -10,43 +10,50 @@ import { withBase } from '../i18n/utils';
 const CTA = 'Cuéntanos qué vas a abrir';
 const plansUrl = withBase('/mantenimiento-web-gijon');
 // Volver a medir justo antes de publicar y poner aquí la fecha de la captura guardada
-const PAGESPEED_DATE = '[FECHA DE LA CAPTURA GUARDADA]';
+const PAGESPEED_DATE = '17 de diciembre de 2026';
 
 // [concepto, qué es para ti, precio, precio tachado opcional]
 const included: [string, string, string, string?][] = [
   ['Web a medida', 'Hecha para tu negocio, sin plantillas. Rápida en el móvil y lista para que te encuentren.', 'desde 800 €'],
   ['SEO, GEO y navegación agéntica de serie', 'Preparada para salir en Google y en los buscadores con IA, y para que asistentes como ChatGPT o Gemini puedan pedirte cita o presupuesto en nombre de tus clientes.', 'incluido'],
-  ['Correo con tu dominio', 'tunombre@tunegocio.es, configurado para no acabar en spam (SPF, DKIM y DMARC).', '50 €'],
-  ['Dominio .es o .com', 'Registrado a tu nombre, el primer año.', '15 €'],
+  ['Configuración del correo', 'Preparamos los registros DNS de tu dominio (SPF, DKIM y DMARC) para que tus correos no acaben en spam. Los buzones van con el alojamiento.', '50 €'],
+  ['Dominio .es o .com', 'El registro del primer año. Tú eliges si va a tu nombre o lo gestionamos nosotros.', '15 €'],
   ['Ficha de Google', 'Alta y configuración de tu Perfil de empresa, para salir en Google y en Maps.', 'incluida', '75 €'],
 ];
 
 const afterDelivery = [
   ['Alojamiento Básico: 19 €/mes + IVA.', 'Servidor europeo, certificado SSL, vigilancia las 24 horas, una versión guardada en cada cambio y una persona que te responde en 1 día laborable si algo falla. Sin permanencia.'],
-  ['Correo: desde 3 €/buzón/mes + IVA', '(Zoho Mail). Si tu equipo usa Gmail u Outlook, Google Workspace o Microsoft 365 desde 9 €/buzón/mes.'],
+  ['Correo: 1 buzón incluido en el Alojamiento Básico.', 'Cada buzón más, 3 €/mes + IVA. Si tu equipo usa Gmail u Outlook: Google Workspace 10 € o Microsoft 365 9 € por buzón al mes.'],
   ['Renovación del dominio: 15 €/año,', 'a partir del segundo año.'],
 ];
 
+// Bloque «Tu dominio y tu correo»: deja claro qué va en el pack y qué va con el alojamiento
+const domainAndMail = [
+  ['Tu dominio', 'Al contratar eliges si va a tu nombre o lo gestionamos nosotros. En los dos casos, sin coste y sin permanencia: si un día te vas, te ayudamos a llevártelo.'],
+  ['Tu correo', 'El pack deja tu dominio listo para el correo: preparamos los registros DNS para que tus correos lleguen y no acaben en spam. Los buzones van con el alojamiento: el Alojamiento Básico incluye 1 y cada buzón más cuesta desde 3 €/mes + IVA. Si te vas, también te ayudamos a llevarte el correo.'],
+];
+
 const reasons = [
-  { title: 'Rápida de verdad.', text: 'Hacemos las webs a mano, sin plantillas ni plugins. Nuestra propia web saca 100 en Rendimiento, Accesibilidad, Prácticas recomendadas y SEO en PageSpeed de Google, en móvil.', proof: true },
+  { title: 'Rápida de verdad.', text: 'Hacemos las webs a mano, sin plantillas ni plugins. Nuestra propia web saca 99 en Rendimiento y 100 en Accesibilidad, Prácticas recomendadas y SEO en PageSpeed de Google, en móvil. En ordenador, 100 en todo.', proof: true },
   { title: 'Encontrable también por la IA.', text: 'Cada vez más gente pregunta a ChatGPT o a Gemini dónde ir. Tu web llega preparada para que la entiendan y para que puedan pedirte cita o presupuesto desde ahí.' },
   { title: 'Alguien que te coge el teléfono.', text: 'Sin intermediarios: hablas con quien hace tu web, antes y después de entregarla. Y si un día quieres irte, te llevas tu web y tu dominio.' },
 ];
 
 const steps = [
-  ['Reunión de conceptualización.', 'Hablamos de tu negocio, de a quién le vendes y de qué tiene que conseguir la web.'],
+  ['Reunión de conceptualización.', 'Hablamos de tu negocio, de a quién le vendes y de qué tiene que conseguir la web. Esta primera charla es gratis y sin compromiso.'],
   ['Nos mandas tu material:', 'logo, fotos y textos. ¿Aún no tienes logo? También lo hacemos (branding desde 400 € + IVA).'],
   ['En 3–5 días tienes la web para revisar.', 'Ajustamos lo que haga falta y la publicamos con tu dominio, tu correo y tu ficha de Google ya funcionando.'],
 ];
 
 const faqs = [
-  { q: 'He visto webs por 150 €. ¿Por qué esta cuesta más?', a: 'Porque incluye cosas distintas. Esta está hecha para tu negocio, no sobre una plantilla, viene preparada para Google y para los buscadores con IA, e incluye correo, dominio y ficha de Google. Y después hay alguien que la mantiene y te responde.' },
+  { q: 'He visto webs por 150 €. ¿Por qué esta cuesta más?', a: 'Porque incluye cosas distintas. Esta está hecha para tu negocio, no sobre una plantilla, viene preparada para Google y para los buscadores con IA, e incluye la configuración del correo, el dominio y la ficha de Google. Y después hay alguien que la mantiene y te responde.' },
   { q: '¿Cuándo empieza a contar el plazo?', a: 'Desde la reunión de conceptualización y la entrega de tu material gráfico (logo, fotos y textos). A partir de ahí, en 3–5 días tienes la web para revisar.' },
   { q: 'No tengo logo ni fotos todavía. ¿Puedo empezar igual?', a: 'Sí. Podemos hacerte el logo y la identidad (desde 400 € + IVA), y también las fotos. Escríbenos y vemos qué tienes y qué falta.' },
   { q: 'Ya tengo Instagram. ¿Para qué quiero una web?', a: 'Con Instagram solo cuesta que te encuentren cuando alguien busca en Google «[tu negocio] en Gijón» o le pregunta a ChatGPT dónde ir. Una web preparada para eso sí sale, y lleva a la gente a llamarte o a pedirte cita.' },
-  { q: '¿Qué pago después de la entrega?', a: 'El Alojamiento Básico, 19 €/mes + IVA; el correo, desde 3 €/buzón/mes + IVA; y la renovación del dominio, 15 €/año a partir del segundo año. Los cambios de contenido (textos, fotos, horarios) se hacen a 50 €/h + IVA, en fracciones de 15 minutos, y te avisamos antes de empezar. Si prefieres tener minutos de cambios cada mes, hay planes desde 35 €/mes.' },
+  { q: '¿Qué pago después de la entrega?', a: 'El Alojamiento Básico, 19 €/mes + IVA, que ya incluye un buzón de correo; cada buzón más, 3 €/mes + IVA; y la renovación del dominio, 15 €/año a partir del segundo año. Los cambios de contenido (textos, fotos, horarios) se hacen a 50 €/h + IVA, en fracciones de 15 minutos, y te avisamos antes de empezar. Si prefieres tener minutos de cambios cada mes, hay planes desde 35 €/mes.' },
   { q: '¿Hay permanencia?', a: 'No. El alojamiento se paga mes a mes (o el año entero, con un mes de regalo) y te puedes dar de baja avisando con 15 días.' },
-  { q: '¿La web y el dominio son míos?', a: 'Sí. El dominio se registra a tu nombre y, si un día te vas, te entregamos la web completa sin coste.' },
+  { q: '¿La web y el dominio son míos?', a: 'La web, sí. El dominio, como prefieras: al contratar eliges si va a tu nombre o lo gestionamos nosotros, sin coste en los dos casos. No hay permanencia y, si un día te vas, te entregamos la web completa y te ayudamos a migrar el dominio y el correo.' },
+  { q: '¿El pack incluye buzones de correo?', a: 'El pack incluye la configuración del correo: preparamos los registros DNS de tu dominio (SPF, DKIM y DMARC) para que tus correos no acaben en spam. Los buzones van con el alojamiento: el Alojamiento Básico incluye 1, y los planes Esencial, Profesional y E-commerce, 3. Cada buzón más, desde 3 €/mes + IVA.' },
   { q: '¿Qué es eso de la navegación agéntica?', a: 'Que los asistentes de IA, como ChatGPT o Gemini, pueden leer tu web y hacer cosas en ella en nombre de tus clientes: pedir cita, reservar o pedir presupuesto. Tu web viene preparada para eso de serie.' },
   { q: '¿Me ayudáis también a conseguir clientes cuando ya haya abierto?', a: 'Sí. El marketing digital (redes, Google, anuncios en Meta y Google, e informe mensual) va desde 350 €/mes + IVA, con 3 meses de permanencia mínima, porque las campañas necesitan unas semanas para ajustarse. La inversión en anuncios va aparte. No hace falta contratarlo para el Pack Apertura.' },
 ];
@@ -174,8 +181,6 @@ const heart =
         </li>
       </ul>
 
-      <!-- [DATO PENDIENTE] qué hace que la web pase de «desde 800 €» (páginas, idiomas, reservas, tienda…): va aquí, en una línea -->
-
       <div class="mt-12 rounded-xl bg-surface p-7 md:p-10">
         <h3 class="font-display text-2xl font-semibold text-ink">Desde la entrega</h3>
         <ul class="mt-5 space-y-3 text-muted leading-relaxed max-w-3xl">
@@ -184,6 +189,15 @@ const heart =
           ))}
         </ul>
         <a href={plansUrl} class="mt-5 inline-block text-sm font-semibold text-accent underline underline-offset-4">Ver qué incluye cada plan →</a>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        {domainAndMail.map(([title, text]) => (
+          <div class="rounded-xl border border-border p-7">
+            <h3 class="font-display text-2xl font-semibold text-ink">{title}</h3>
+            <p class="mt-3 text-muted leading-relaxed">{text}</p>
+          </div>
+        ))}
       </div>
 
       <p class="mt-8 font-display italic text-xl text-ink">Todos los precios están aquí, no detrás de un formulario.</p>
