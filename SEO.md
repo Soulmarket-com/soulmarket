@@ -63,6 +63,7 @@ fecha; al hacer cambios de SEO, documentarlos aquí.
 | Foco/teclado: trampa de foco en el menú overlay (foco al abrir, Tab circular, Esc restaura al botón), `overscroll-behavior: contain` | ✅ 2026-07-07 | `Header.astro` + `global.css` |
 | Jerarquía de encabezados sin saltos (footer h3→h2); marquee de contacto con enlace-overlay `sr-only` (nombre accesible limpio) | ✅ 2026-07-07 | `Footer.astro`, `CtaBanner.astro` |
 | Caché de 1 año (`immutable`) para `/_astro/*` (ficheros con hash). nginx ya cacheaba css/js, pero las fuentes woff2 llegaban sin `Cache-Control` (Lighthouse: 175 KiB). Regla en Apache, detrás del proxy nginx | ✅ 2026-12-04 | `public/_astro/.htaccess` |
+| **PageSpeed (soulmarket.es, 2026-12-17)**: ordenador 100 en todo y navegación agéntica 3/3; móvil Rendimiento **99**, resto 100, navegación agéntica 3/3. Aviso: «Solicitudes que bloquean el renderizado» (`Base.css`, 11 KiB, ~80 ms) → CSS insertado en el HTML con `build.inlineStylesheets: 'always'`. Volver a medir tras el deploy | ✅ 2026-12-17 | `astro.config.mjs` |
 
 ### Contenido
 

@@ -14,6 +14,8 @@ export default defineConfig({
   site,
   base,
   output: 'static',
+  // CSS dentro del HTML: quita la petición que bloquea el renderizado (PageSpeed, ~80 ms en móvil)
+  build: { inlineStylesheets: 'always' },
   integrations: [
     mdx(),
     sitemap({
