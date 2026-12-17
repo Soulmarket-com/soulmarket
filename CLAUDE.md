@@ -150,3 +150,12 @@ Enlazados desde el pie y en `sameAs` vía `socialLinks` (`src/i18n/utils.ts`).
 - `seo-optimizer` — meta tags, schema, Core Web Vitals, keywords
 - `brand-guide` — tono de voz, paleta, tipografía y reglas de marca para cualquier creatividad (copy, posts, anuncios). Manual completo en `BRAND.md`
 - `strapi-content-type` — runbook para crear/modificar content-types y componentes en el Strapi compartido (soulmarket + nutroteca). Detalle de infraestructura en `ovhCloud/CLAUDE.md`
+
+## Proyecto de marketing (`~/Proyectos/soulmarket-marketing`)
+
+Repo aparte con el asistente de marketing de la agencia (sus reglas en su `CLAUDE.md`, método paso a paso en `GUIA.md`). Soulmarket es su cliente nº 1. **Antes de crear contenido o tomar decisiones de marketing para la web, consultarlo** junto con `brand-guide`/`BRAND.md` de este repo.
+
+- **Ficha y plan de Soulmarket:** `clientes/soulmarket/` — `perfil.md` (negocio, oferta, audiencia, canales, objetivos; su sección *Aprendizajes* manda), `hitos.md`, y en `entregas/` el plan de marketing y piezas ya hechas: `fundamentos`, `cliente-ideal`, `packs`, `plan-30-dias`, `palabras-clave`, landings, artículos de blog, borradores de redes por semana, imágenes e impresos. Formato `YYYY-MM-DD-<tipo>.md`.
+- `clientes/soulmarket/BRAND.md` es un enlace simbólico a `BRAND.md` de este repo: la fuente de verdad sigue aquí, no editarlo allí.
+- **Skills especializadas** (`.claude/skills/`, leer su `SKILL.md` + `references/` cuando toque): `estrategia` (plan, cliente ideal, posicionamiento, packs/precios, calendario), `contenido-redes` (posts, carruseles, Reels, bios, ficha de Google, LinkedIn), `copywriting-blog` (artículos SEO/GEO, textos de la web, landings, revisión de copy), `anuncios` (Meta/Google Ads), `email`, `analitica-growth` (GA4, KPIs, experimentos), `seo-tecnico` (auditoría técnica y local, navegación agéntica), `informe-cliente`, `alta-cliente`.
+- Mismas reglas que aquí: no inventar cifras/casos/testimonios (`[DATO PENDIENTE: …]`), todo es borrador que revisa y publica una persona.
